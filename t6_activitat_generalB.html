@@ -1,1093 +1,708 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema Hormonal i Dansa - Diapositives Secundàries</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            background: #1a1a2e;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-        }
-        /* Estil per al selector d'idioma */
-        .lang-switch {
-            display: flex; gap: 10px; margin-bottom: 20px; width: 100%; max-width: 1050px;
-        }
-        .lang-switch button {
-            background: #fff; border: 2px solid #e94560; color: #e94560;
-            padding: 8px 18px; border-radius: 30px; font-weight: 600; cursor: pointer;
-            transition: .2s; font-size: .9rem; font-family: inherit;
-        }
-        .lang-switch button.active, .lang-switch button:hover {
-            background: #e94560; color: #fff;
-        }
-
-        .slide {
-            width: 100%;
-            max-width: 1050px;
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            margin-bottom: 40px;
-            overflow: hidden;
-        }
-        .slide-header {
-            background: linear-gradient(135deg, #16213e, #0f3460);
-            color: white;
-            padding: 18px 28px;
-        }
-        .slide-header h2 { font-size: 1.4rem; font-weight: 600; }
-        .slide-header .subtitle { font-size: 0.85rem; opacity: 0.8; margin-top: 3px; }
-        .slide-header .badge {
-            display: inline-block;
-            background: #e94560;
-            color: white;
-            font-size: 0.7rem;
-            padding: 2px 10px;
-            border-radius: 12px;
-            margin-left: 10px;
-            vertical-align: middle;
-        }
-        .slide-body { padding: 22px 28px; }
-        .section-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #0f3460;
-            border-left: 5px solid #e94560;
-            padding-left: 12px;
-            margin-bottom: 10px;
-            margin-top: 18px;
-        }
-        .section-title:first-of-type { margin-top: 0; }
-        ul { list-style: none; padding-left: 0; }
-        ul li {
-            padding: 5px 0 5px 20px;
-            position: relative;
-            font-size: 0.92rem;
-            line-height: 1.55;
-            color: #2d3436;
-        }
-        ul li::before { content: "▸"; color: #e94560; font-weight: bold; position: absolute; left: 0; }
-        .exercise-box {
-            background: #fff8e6;
-            border: 2px solid #f0b400;
-            border-radius: 12px;
-            padding: 16px 20px;
-            margin-top: 20px;
-        }
-        .exercise-box strong {
-            color: #b8860b;
-            display: block;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .exercise-box p, .exercise-box ol {
-            font-size: 0.9rem;
-            color: #444;
-            line-height: 1.6;
-        }
-        .exercise-box ol { padding-left: 20px; margin-top: 6px; }
-        .exercise-box ol li { padding: 3px 0; font-size: 0.9rem; }
-        .exercise-box ol li::before { content: none; }
-        .source { font-size: 0.75rem; color: #888; margin-top: 15px; border-top: 1px solid #eee; padding-top: 8px; font-style: italic; }
-        .image-placeholder {
-            background: #e8eef5;
-            border: 2px dashed #b0c4de;
-            border-radius: 12px;
-            padding: 18px 15px;
-            text-align: center;
-            color: #4a6a8a;
-            font-size: 0.85rem;
-            min-height: 110px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            margin: 15px 0;
-        }
-        .image-placeholder .icon { font-size: 1.8rem; margin-bottom: 6px; }
-        .two-col { display: flex; gap: 25px; flex-wrap: wrap; }
-        .two-col > div { flex: 1; min-width: 280px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Hormonal i Dansa - Exercicis</title>
+<style>
+  :root{
+    --primary:#0f4c5c; --secondary:#1b7f8c; --accent:#e36414;
+    --bg:#f4f7f8; --card:#ffffff; --text:#1f2933; --muted:#5c6b73;
+    --ok:#2a9d8f; --err:#c1121f; --review:#8a5a00; --essay:#6a4c93;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px;line-height:1.55;}
+  header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:28px 22px;border-radius:14px;margin-bottom:18px;box-shadow:0 6px 18px rgba(15,76,92,.25);}
+  header h1{margin:0 0 8px;font-size:1.7rem;}
+  header p{margin:0;opacity:.92;font-size:.98rem;}
+  .howto{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:18px;box-shadow:0 3px 10px rgba(0,0,0,.07);border-left:5px solid var(--accent);}
+  .howto summary{cursor:pointer;font-weight:700;color:var(--primary);font-size:1.05rem;list-style:none;display:flex;align-items:center;gap:8px;}
+  .howto summary::-webkit-details-marker{display:none;}
+  .howto summary::before{content:"▶";font-size:.8rem;transition:.2s;color:var(--accent);}
+  .howto[open] summary::before{transform:rotate(90deg);}
+  .howto .howto-body{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .howto .step{background:#f4f9fa;border-radius:10px;padding:12px 14px;border:1px solid #e0ecee;}
+  .howto .step h4{margin:0 0 6px;font-size:.9rem;color:var(--secondary);text-transform:uppercase;letter-spacing:.5px;}
+  .howto .step p{margin:0;font-size:.88rem;color:var(--muted);}
+  .howto .legend{margin-top:14px;font-size:.85rem;color:var(--muted);background:#fbfdfd;padding:10px 14px;border-radius:8px;border:1px dashed #cbd5d9;}
+  .howto .legend b{color:var(--primary);}
+  .howto .legend code{background:#eef4f5;padding:1px 6px;border-radius:4px;font-size:.82rem;}
+  .lang-switch{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .lang-switch button{background:#fff;border:2px solid var(--secondary);color:var(--secondary);padding:8px 18px;border-radius:30px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem;}
+  .lang-switch button.active,.lang-switch button:hover{background:var(--secondary);color:#fff;}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;background:#fff;padding:14px 16px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.07);align-items:center;}
+  .toolbar button{background:var(--primary);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;}
+  .toolbar button:hover{background:var(--secondary);}
+  .toolbar button.alt{background:var(--accent);}
+  .toolbar button.alt:hover{background:#c0520e;}
+  .toolbar button.ghost{background:#eef4f5;color:var(--primary);border:2px solid var(--secondary);}
+  .toolbar button.ghost:hover{background:var(--secondary);color:#fff;}
+  .toolbar button.review{background:var(--review);}
+  .toolbar button.review:hover{background:#6b4600;}
+  .status{margin-left:auto;font-size:.85rem;color:var(--muted);font-weight:600;}
+  .exercise{background:var(--card);border-radius:12px;padding:20px 22px;margin-bottom:18px;box-shadow:0 3px 10px rgba(0,0,0,.07);border-left:5px solid var(--secondary);transition:.3s;}
+  .exercise.failed{border-left-color:var(--err);}
+  .exercise.corrected{border-left-color:var(--ok);}
+  .exercise h3{margin:0 0 12px;font-size:1.05rem;color:var(--primary);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .badge{font-size:.72rem;background:var(--accent);color:#fff;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
+  .q{font-weight:600;margin-bottom:10px;}
+  .options label{display:block;background:#eef4f5;padding:9px 13px;border-radius:8px;margin-bottom:7px;cursor:pointer;transition:.15s;border:1px solid transparent;}
+  .options label:hover{background:#d9e8ea;}
+  .options input{margin-right:8px;}
+  input[type="text"], textarea, select{width:100%;padding:10px 12px;border:2px solid #cbd5d9;border-radius:8px;font-size:.95rem;font-family:inherit;background:#fbfdfd;}
+  input[type="text"]:focus, textarea:focus, select:focus{outline:none;border-color:var(--secondary);background:#fff;}
+  textarea{min-height:80px;resize:vertical;}
+  .match-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;align-items:center;}
+  .match-row span{background:#eef4f5;padding:8px 12px;border-radius:8px;font-size:.9rem;}
+  .match-row select{padding:8px;}
+  .order-list{list-style:none;padding:0;margin:0 0 10px;}
+  .order-list li{background:#eef4f5;padding:9px 13px;border-radius:8px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+  .order-list input{width:60px;text-align:center;}
+  .btn-check{background:var(--primary);color:#fff;border:none;padding:11px 26px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:8px;transition:.2s;}
+  .btn-check:hover{background:var(--secondary);}
+  .feedback{margin-top:10px;font-weight:600;font-size:.9rem;display:none;padding:9px 13px;border-radius:8px;}
+  .feedback.ok{background:#d8f3ef;color:#1b6b5e;display:block;}
+  .feedback.err{background:#fde2e4;color:#a4131d;display:block;}
+  .banner{background:#fff3cd;border:1px solid #ffe08a;color:#7a5b00;padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:.9rem;display:none;}
+  .banner.show{display:block;}
+  .banner button{margin-left:10px;background:var(--primary);color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.85rem;font-weight:600;}
+  .banner button.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary);}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px;padding:18px;}
+  .review-mode .exercise:not(.failed){display:none;}
+  .review-mode .exercise.failed{display:block;}
+  @media(max-width:600px){.match-row{grid-template-columns:1fr;}header h1{font-size:1.35rem;}.status{margin-left:0;width:100%;}}
+</style>
 </head>
 <body>
 
+<header>
+  <h1>🧠 Sistema Hormonal i Dansa — Exercicis</h1>
+  <p>Fisiologia · Curs 2026-2027 · Dra. Cèlia Painous</p>
+</header>
+
+<details class="howto" open>
+  <summary id="howto-titol">ℹ️ Funcionament resumit — com utilitzar aquesta activitat</summary>
+  <div class="howto-body" id="howto-body"></div>
+  <div class="legend" id="howto-legend"></div>
+</details>
+
 <div class="lang-switch">
-    <button id="btn-ca" class="active" onclick="setLang('ca')">Català</button>
-    <button id="btn-es" onclick="setLang('es')">Castellano</button>
-    <button id="btn-en" onclick="setLang('en')">English</button>
+  <button class="active" onclick="setLang('ca')">Català</button>
+  <button onclick="setLang('es')">Castellano</button>
+  <button onclick="setLang('en')">English</button>
 </div>
 
-<div id="content-container">
-
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 1.1 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-1-1-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-1-1-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-1-1-s1-title"></div>
-        <ul class="l-1-1-s1-list"></ul>
-        <div class="section-title l-1-1-s2-title"></div>
-        <ul class="l-1-1-s2-list"></ul>
-        <div class="image-placeholder">
-            <div class="icon">📊</div>
-            <div class="l-1-1-img"></div>
-        </div>
-        <div class="exercise-box">
-            <strong class="l-1-1-ex-title"></strong>
-            <div class="l-1-1-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-1-1-source"></span></div>
-    </div>
+<div class="toolbar">
+  <button class="ghost" id="btn-save" onclick="saveSession()">💾 Guardar sessió</button>
+  <button class="ghost" id="btn-load" onclick="loadSession()">📂 Recuperar sessió</button>
+  <button class="ghost" id="btn-reset" onclick="resetSession()">🗑️ Esborrar sessió</button>
+  <button class="review" id="reviewBtn" onclick="toggleReview()">🔁 Repàs d'errors</button>
+  <button class="ghost" id="btn-print" onclick="imprimir()">🖨 Imprimir</button>
+  <button class="ghost" id="btn-export" onclick="exportar()">📤 Exportar JSON</button>
+  <button class="ghost" id="btn-import" onclick="document.getElementById('fileInput').click()">📥 Importar JSON</button>
+  <input type="file" id="fileInput" accept=".json,application/json" style="display:none" onchange="importar(event)">
+  <span class="status" id="status">Sessió no guardada</span>
 </div>
 
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 2.1 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-2-1-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-2-1-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-2-1-s1-title"></div>
-        <ul class="l-2-1-s1-list"></ul>
-        <div class="section-title l-2-1-s2-title"></div>
-        <ul class="l-2-1-s2-list"></ul>
-        <div class="image-placeholder">
-            <div class="icon">🦋</div>
-            <div class="l-2-1-img"></div>
-        </div>
-        <div class="exercise-box">
-            <strong class="l-2-1-ex-title"></strong>
-            <div class="l-2-1-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-2-1-source"></span></div>
-    </div>
-</div>
-
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 2.2 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-2-2-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-2-2-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-2-2-s1-title"></div>
-        <ul class="l-2-2-s1-list"></ul>
-        <div class="section-title l-2-2-s2-title"></div>
-        <ul class="l-2-2-s2-list"></ul>
-        <div class="image-placeholder">
-            <div class="icon">⚖️</div>
-            <div class="l-2-2-img"></div>
-        </div>
-        <div class="exercise-box">
-            <strong class="l-2-2-ex-title"></strong>
-            <div class="l-2-2-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-2-2-source"></span></div>
-    </div>
-</div>
-
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 3.1 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-3-1-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-3-1-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-3-1-s1-title"></div>
-        <ul class="l-3-1-s1-list"></ul>
-        <div class="section-title l-3-1-s2-title"></div>
-        <ul class="l-3-1-s2-list"></ul>
-        <div class="exercise-box">
-            <strong class="l-3-1-ex-title"></strong>
-            <div class="l-3-1-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-3-1-source"></span></div>
-    </div>
-</div>
-
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 4.1 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-4-1-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-4-1-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-4-1-s1-title"></div>
-        <ul class="l-4-1-s1-list"></ul>
-        <div class="section-title l-4-1-s2-title"></div>
-        <ul class="l-4-1-s2-list"></ul>
-        <div class="image-placeholder">
-            <div class="icon">🔬</div>
-            <div class="l-4-1-img"></div>
-        </div>
-        <div class="exercise-box">
-            <strong class="l-4-1-ex-title"></strong>
-            <div class="l-4-1-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-4-1-source"></span></div>
-    </div>
-</div>
-
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 5.1 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-5-1-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-5-1-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-5-1-s1-title"></div>
-        <ul class="l-5-1-s1-list"></ul>
-        <div class="section-title l-5-1-s2-title"></div>
-        <ul class="l-5-1-s2-list"></ul>
-        <div class="exercise-box">
-            <strong class="l-5-1-ex-title"></strong>
-            <div class="l-5-1-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-5-1-source"></span></div>
-    </div>
-</div>
-
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 6.1 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-6-1-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-6-1-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-6-1-s1-title"></div>
-        <ul class="l-6-1-s1-list"></ul>
-        <div class="section-title l-6-1-s2-title"></div>
-        <ul class="l-6-1-s2-list"></ul>
-        <div class="exercise-box">
-            <strong class="l-6-1-ex-title"></strong>
-            <div class="l-6-1-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-6-1-source"></span></div>
-    </div>
-</div>
-
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 7.1 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-7-1-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-7-1-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-7-1-s1-title"></div>
-        <ul class="l-7-1-s1-list"></ul>
-        <div class="section-title l-7-1-s2-title"></div>
-        <ul class="l-7-1-s2-list"></ul>
-        <div class="exercise-box">
-            <strong class="l-7-1-ex-title"></strong>
-            <div class="l-7-1-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-7-1-source"></span></div>
-    </div>
-</div>
-
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 8.1 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-8-1-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-8-1-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-8-1-s1-title"></div>
-        <ul class="l-8-1-s1-list"></ul>
-        <div class="section-title l-8-1-s2-title"></div>
-        <ul class="l-8-1-s2-list"></ul>
-        <div class="image-placeholder">
-            <div class="icon">🔄</div>
-            <div class="l-8-1-img"></div>
-        </div>
-        <div class="exercise-box">
-            <strong class="l-8-1-ex-title"></strong>
-            <div class="l-8-1-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-8-1-source"></span></div>
-    </div>
-</div>
-
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 9.1 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-9-1-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-9-1-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-9-1-s1-title"></div>
-        <ul class="l-9-1-s1-list"></ul>
-        <div class="section-title l-9-1-s2-title"></div>
-        <ul class="l-9-1-s2-list"></ul>
-        <div class="exercise-box">
-            <strong class="l-9-1-ex-title"></strong>
-            <div class="l-9-1-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-9-1-source"></span></div>
-    </div>
-</div>
-
-<!-- ============================================================ -->
-<!-- DIAPOSITIVA SECUNDARIA 10.1 -->
-<!-- ============================================================ -->
-<div class="slide">
-    <div class="slide-header">
-        <h2><span class="l-10-1-title"></span> <span class="badge l-badge"></span></h2>
-        <div class="subtitle l-10-1-sub"></div>
-    </div>
-    <div class="slide-body">
-        <div class="section-title l-10-1-s1-title"></div>
-        <ul class="l-10-1-s1-list"></ul>
-        <div class="section-title l-10-1-s2-title"></div>
-        <ul class="l-10-1-s2-list"></ul>
-        <div class="exercise-box">
-            <strong class="l-10-1-ex-title"></strong>
-            <div class="l-10-1-ex-content"></div>
-        </div>
-        <div class="source"><span class="l-source-title"></span> <span class="l-10-1-source"></span></div>
-    </div>
-</div>
-
-</div>
+<div class="banner" id="banner"></div>
+<main id="quiz"></main>
+<footer>Fet per a pràctica de fisiologia · Sistema Hormonal i Dansa</footer>
 
 <script>
-const translations = {
-    ca: {
-        badge: "Ampliació",
-        source: "Fonts:",
-        s1_1: {
-            title: "1.1 Aprofundiment: Comunicació hormonal i ritmes biològics",
-            sub: "Mecanismes d'acció i el seu impacte en l'horari dancístic",
-            s1_title: "Mecanismes d'acció hormonal",
-            s1_list: [
-                "<strong>Hormones liposolubles</strong> (esteroïdals, tiroïdals): travessen la membrana cel·lular i actuen sobre receptors intracel·lulars, modificant l'expressió gènica. El seu efecte és més lent però durador.",
-                "<strong>Hormones hidrosolubles</strong> (peptídiques, catecolamines): s'uneixen a receptors de membrana i activen segons missatgers (AMPc, IP3). La seva resposta és ràpida i de curta durada.",
-                "Aquesta diferència explica per què el cortisol (liposoluble) tarda més a manifestar-se però té efectes sostinguts, mentre que l'adrenalina (hidrosoluble) actua en segons."
-            ],
-            s2_title: "Ritmes circadians i rendiment dancístic",
-            s2_list: [
-                "El cortisol segueix un ritme circadià marcat: pic matutí (aproximadament 8:00) i descens nocturn. Això influeix en la disponibilitat energètica i la percepció d'esforç.",
-                "La temperatura corporal central assoleix el seu màxim entre les 16:00 i les 18:00, cosa que afavoreix la potència muscular i la flexibilitat.",
-                "La melatonina s'eleva amb la foscor i facilita el son; l'exposició a pantalles abans de dormir la suprimeix."
-            ],
-            img: "Gràfic comparatiu: corbes de cortisol, temperatura i melatonina al llarg de 24 hores",
-            ex_title: "Exercici pràctic: Mapa de ritmes personals",
-            ex_content: "<p>Durant una setmana, l'alumnat registrarà cada dia:</p><ol><li>Hora d'anar a dormir i llevar-se, i qualitat percebuda del son (1-5).</li><li>Nivell d'energia en tres moments del dia: matí, tarda i nit (1-5).</li><li>Moment del dia en què es va sentir més àgil durant l'assaig.</li></ol><p style='margin-top:8px;'>Amb les dades, elaborar un gràfic personal i respondre: en quina franja horària coincideix el teu pic d'energia amb el pic de temperatura corporal descrit a la teoria? Ajustaries els teus assajos? Justifica la resposta.</p>",
-            source: "Conceptes de fisiologia endocrina general; <em>Melatonin has been shown to synchronize the circadian rhythms and improve sleep quality</em>."
-        },
-        s2_1: {
-            title: "2.1 Aprofundiment: Tiroides i metabolisme energètic",
-            sub: "T3, T4 i el seu paper en l'adaptació a l'esforç",
-            s1_title: "Funcions de les hormones tiroïdals en el múscul",
-            s1_list: [
-                "Les hormones tiroïdals (T3 i T4) regulen la taxa metabòlica basal i són <strong>permisives</strong> per a l'acció d'altres hormones: sense un nivell adequat de T3, el múscul no respon òptimament a l'entrenament.",
-                "Participen en la regulació del metabolisme oxidatiu, la síntesi de proteïnes contràctils i la densitat mitocondrial.",
-                "Una revisió sobre l'efecte de les hormones tiroïdals en el sistema cardiovascular i muscular assenyala que tant l'hipotiroidisme com l'hipertiroidisme redueixen la tolerància a l'exercici."
-            ],
-            s2_title: "Implicacions per al ballarí",
-            s2_list: [
-                "<strong>Hipotiroidisme:</strong> fatiga precoç, intolerància al fred, recuperació lenta, sensació de pesadesa muscular.",
-                "<strong>Hipertiroidisme:</strong> taquicàrdia, sudoració excessiva, pèrdua de pes no intencionada, sensació de nerviosisme.",
-                "Ambdues situacions alteren la qualitat del moviment i s'han d'avaluar mèdicament abans d'atribuir-les a falta de forma física."
-            ],
-            img: "Esquema: eix hipotàlem-hipòfisi-tiroides i retroalimentació negativa",
-            ex_title: "Exercici pràctic: Senyals d'alerta tiroïdal",
-            ex_content: "<p>En grups de 3-4 persones, elaborar una llista de <strong>5 senyals corporals</strong> que un ballarí podria notar durant una setmana d'assajos intensos i que podrien confondre's amb 'falta d'entrenament' però que, en realitat, suggereixen una possible disfunció tiroïdal.</p><p>Després, respondre: quin seria el protocol adequat si un company presenta fatiga persistent + intolerància al fred + recuperació lenta durant més de dues setmanes? A qui hauria de consultar i quina informació hauria de portar a la consulta?</p>",
-            source: "<em>Effect of thyroid hormones on cardiovascular and muscle systems and on exercise tolerance: a brief review</em>."
-        },
-        s2_2: {
-            title: "2.2 Aprofundiment: Pàncrees endocrí i homeòstasi glucèmica",
-            sub: "Insulina, glucagó i l'eix fetge-múscul durant la dansa",
-            s1_title: "Mecanisme de regulació durant l'exercici",
-            s1_list: [
-                "En exercici d'intensitat moderada, la secreció de <strong>glucagó augmenta</strong> i la d'<strong>insulina disminueix</strong>.",
-                "Aquest patró és crític per mantenir la glucèmia: el glucagó estimula la glucogenòlisi hepàtica i la gluconeogènesi, mentre que la caiguda d'insulina permet la mobilització d'àcids grassos lliures del teixit adipós.",
-                "La revisió de Wasserman et al. destaca que la disposició anatòmica del pàncrees (drenatge a la vena porta) permet que aquestes hormones regulin directament el metabolisme hepàtic durant l'esforç."
-            ],
-            s2_title: "Aplicació en dansa",
-            s2_list: [
-                "En classes de dansa contemporània de 90 minuts, l'equilibri insulina-glucagó permet mantenir la glucèmia estable si la ingesta prèvia va ser adequada.",
-                "Un dejuni perllongat abans de l'assaig pot comprometre la resposta del glucagó i accelerar la fatiga."
-            ],
-            img: "Diagrama: eix pàncrees-fetge durant exercici moderat",
-            ex_title: "Exercici pràctic: Simulació d'eleccions nutricionals",
-            ex_content: "<p>Es plantegen tres escenaris abans d'un assaig de 2 hores:</p><ol><li><strong>Escenari A:</strong> Dejuni des de la nit anterior.</li><li><strong>Escenari B:</strong> Esmorzar ric en hidrats de carboni 2 hores abans (civada + fruita).</li><li><strong>Escenari C:</strong> Menjar copiós 30 minuts abans (pasta abundant + salsa).</li></ol><p style='margin-top:8px;'>Per a cada escenari, predir què passarà amb la insulina i el glucagó durant l'assaig, i com afectarà l'energia percebuda. Justificar amb els mecanismes explicats i proposar quina és l'opció més favorable.</p>",
-            source: "<em>Role of the endocrine pancreas in control of fuel metabolism by the liver during exercise</em>."
-        },
-        s3_1: {
-            title: "3.1 Aprofundiment: Evidència sobre cortisol i catecolamines en escena",
-            sub: "Estudis comparatius entre ballarins experts i novells",
-            s1_title: "Troballes de l'estudi de referència",
-            s1_list: [
-                "Un estudi va comparar ballarins amb més de 5 anys d'experiència (experts) davant de ballarins amb menys de 5 anys (novells) en tres moments: repòs, abans i després d'una actuació.",
-                "<strong>Cortisol:</strong> va augmentar progressivament en ambdós grups (repòs → pre → post). Els experts van mostrar nivells significativament més alts que els novells després de l'actuació.",
-                "<strong>Noradrenalina:</strong> els experts van presentar nivells significativament més alts abans de l'actuació en comparació amb els novells.",
-                "<strong>Adrenalina:</strong> no es van trobar diferències significatives entre grups."
-            ],
-            s2_title: "Interpretació per a la pràctica dancística",
-            s2_list: [
-                "La major resposta de cortisol en experts suggereix una <strong>major activació fisiològica</strong> davant la demanda escènica, possiblement relacionada amb una major implicació emocional i física en la performance.",
-                "La noradrenalina elevada pre-actuació en experts reflecteix una preparació neuroendocrina més intensa per a l'esforç imminent.",
-                "Aquestes dades no indiquen que els novells 'no s'estressin', sinó que la resposta hormonal es modula amb l'experiència i el significat atribuït a l'actuació."
-            ],
-            ex_title: "Exercici pràctic: Anàlisi de gràfic",
-            ex_content: "<p>Es proporciona a l'alumnat un gràfic simplificat amb les dades de l'estudi (cortisol en els tres moments, dos grups). A partir d'ell, respondre:</p><ol><li>En quin moment s'observa la major diferència entre grups? Per què?</li><li>Quines implicacions té per a l'escalfament pre-actuació de ballarins novells davant d'experts?</li><li>Si fossis professor/a de dansa, modificaries el protocol de preparació per a una actuació segons l'experiència del ballarí? Justifica.</li></ol>",
-            source: "<em>The Analysis of Stress Hormone Before and After Dance Performance according to the Career</em>."
-        },
-        s4_1: {
-            title: "4.1 Aprofundiment: Cascada hormonal de la mobilització de substrats",
-            sub: "Del glucogen hepàtic a l'oxidació de greixos",
-            s1_title: "Seqüència d'esdeveniments durant l'exercici moderat",
-            s1_list: [
-                "<strong>Minut 0-5:</strong> Caiguda d'insulina; el glucagó comença a elevar-se. El fetge inicia glucogenòlisi per mantenir la glucèmia.",
-                "<strong>Minut 5-20:</strong> El glucagó estimula la gluconeogènesi hepàtica a partir d'aminoàcids i lactat. La lipòlisi del teixit adipós s'activa per la baixa insulina.",
-                "<strong>Minut 20-60:</strong> Els àcids grassos lliures (NEFA) arriben al fetge i al múscul. El glucagó afavoreix l'oxidació de NEFA al fetge, preservant glucogen per al múscul actiu.",
-                "<strong>Més de 60 minuts:</strong> La contribució dels greixos augmenta progressivament; el glucogen muscular s'economitza. Aquest és el fonament de la resistència aeròbica en dansa contemporània."
-            ],
-            s2_title: "El paper de la insulina en el múscul",
-            s2_list: [
-                "Durant l'exercici, la insulina baixa permet que el múscul capti glucosa per via independent d'insulina (GLUT-4 translocat per la contracció).",
-                "Aquesta adaptació és clau perquè el ballarí pugui utilitzar glucosa sanguínia sense necessitat d'un pic insulínic."
-            ],
-            img: "Esquema: cascada glucagó → glucogenòlisi → gluconeogènesi → oxidació de greixos",
-            ex_title: "Exercici pràctic: Línia temporal metabòlica",
-            ex_content: "<p>Dibuixar una línia temporal de 0 a 90 minuts d'assaig. En ella, representar amb colors:</p><ol><li>Nivell d'insulina (corba descendent).</li><li>Nivell de glucagó (corba ascendent).</li><li>Contribució energètica: glucogen vs. greixos (dues àrees que es creuen).</li></ol><p style='margin-top:8px;'>Després, marcar a la línia temporal el moment en què el ballarí hauria d'ingerir una petita quantitat d'hidrats de carboni si l'assaig es prolonga més de 90 minuts. Justificar amb els mecanismes hormonals estudiats.</p>",
-            source: "<em>Role of the endocrine pancreas in control of fuel metabolism by the liver during exercise</em>."
-        },
-        s5_1: {
-            title: "5.1 Aprofundiment: Intervenció sobre la resposta d'estrès",
-            sub: "Del cortisol elevat a la regulació conscient",
-            s1_title: "Per què la percepció importa",
-            s1_list: [
-                "La resposta de cortisol no depèn només de la intensitat de l'estressor, sinó de la <strong>valoració cognitiva</strong> que el ballarí fa de la situació.",
-                "Si l'actuació es percep com una <strong>amenaça</strong> (por al fracàs, judici extern), el cortisol s'eleva més i l'ansietat augmenta.",
-                "Si es percep com un <strong>desafiament</strong> (oportunitat de mostrar la feina, repte assumible), la resposta hormonal és més moderada i el rendiment millora.",
-                "La satisfacció de les necessitats psicològiques bàsiques (autonomia, competència, relació) s'associa amb respostes de cortisol més adaptatives en contextos de dansa."
-            ],
-            s2_title: "Estratègies amb base fisiològica",
-            s2_list: [
-                "<strong>Respiració diafragmàtica lenta (4-6 per minut):</strong> activa el nervi vague i contraresta l'activació simpàtica.",
-                "<strong>Escalfament estructurat:</strong> eleva la temperatura muscular i modula la percepció de preparació, reduint la incertesa.",
-                "<strong>Rutina pre-actuació fixa:</strong> la previsibilitat redueix la càrrega cognitiva i la resposta d'estrès."
-            ],
-            ex_title: "Exercici pràctic: Disseny d'una rutina pre-actuació",
-            ex_content: "<p>En parelles, dissenyar una rutina de 10 minuts prèvia a una actuació que inclogui:</p><ol><li>2 minuts de respiració controlada (especificar ritme).</li><li>5 minuts d'escalfament articular i muscular.</li><li>3 minuts de visualització positiva (descriure què es visualitza).</li></ol><p style='margin-top:8px;'>Després, intercanviar la rutina amb una altra parella i avaluar-la segons aquests criteris: redueix la incertesa? Activa el cos sense generar fatiga? És realista en el context d'un espectacle?</p>",
-            source: "<em>Stress hormones in dance performance</em>; troballes sobre necessitats psicològiques bàsiques i cortisol en contextos de dansa."
-        },
-        s6_1: {
-            title: "6.1 Aprofundiment: Tiroides, rendiment i senyals d'alarma",
-            sub: "Quan el metabolisme no acompanya",
-            s1_title: "Efectes de l'estat tiroïdal en el rendiment dancístic",
-            s1_list: [
-                "La revisió de Gonçalves et al. conclou que les alteracions tiroïdals (tant per excés com per defecte) comprometen la tolerància a l'exercici i la funció muscular.",
-                "<strong>Hipotiroidisme:</strong> redueix la capacitat oxidativa muscular, alenteix la relaxació muscular i disminueix la potència. El ballarí pot sentir que 'li falten forces' sense causa aparent.",
-                "<strong>Hipertiroidisme:</strong> accelera el metabolisme basal, pot provocar pèrdua de pes i massa muscular, taquicàrdia i fatiga paradoxal (sensació d'agitació amb esgotament ràpid)."
-            ],
-            s2_title: "Diferència entre fatiga normal i fatiga tiroïdal",
-            s2_list: [
-                "<strong>Fatiga normal:</strong> millora amb descans, nutrició i hidratació; es relaciona amb la càrrega d'entrenament.",
-                "<strong>Fatiga tiroïdal:</strong> persisteix malgrat el descans, s'acompanya d'altres signes (fred/calor excessiu, canvis de pes, alteracions de l'ànim, restrenyiment o diarrea)."
-            ],
-            ex_title: "Exercici pràctic: Cas clínic simulat",
-            ex_content: "<p>Una ballarina de 22 anys refereix: 'Des de fa un mes em costa molt acabar els assajos. Abans aguantava 3 hores i ara a les 2 estic esgotada. Tinc fred a classe quan les altres estan bé. He engreixat 2 kg sense canviar la dieta. Dormo 8 hores però em llevo cansada.'</p><ol><li>Quins senyals suggereixen una possible disfunció tiroïdal?</li><li>Quines altres causes caldria descartar abans de concloure que és tiroides?</li><li>Quina recomanació donaries a aquesta ballarina com a professor/a?</li><li>Quines anàlisis sol·licitaries al metge i per què?</li></ol>",
-            source: "<em>Effect of thyroid hormones on cardiovascular and muscle systems and on exercise tolerance: a brief review</em>."
-        },
-        s7_1: {
-            title: "7.1 Aprofundiment: Amenorrea hipotalàmica funcional en dansa",
-            sub: "Quan el cos 'apaga' la funció reproductiva per falta d'energia",
-            s1_title: "Mecanisme fisiopatològic",
-            s1_list: [
-                "L'<strong>amenorrea hipotalàmica funcional</strong> és freqüent en esports estètics com el ballet i la dansa.",
-                "Es produeix per una supressió del generador de polsos de GnRH a l'hipotàlem, generalment per <strong>baixa disponibilitat energètica</strong> (ingesta insuficient per a la despesa) i/o estrès elevat.",
-                "La conseqüència és un hipoestrogenisme que afecta la salut òssia: menor densitat mineral òssia i major risc de fractures per estrès.",
-                "Estudis en ballarines de ballet d'elit confirmen una alta prevalença de menarquia tardana i irregularitats menstruals."
-            ],
-            s2_title: "Per què no s'ha de normalitzar",
-            s2_list: [
-                "L'absència de menstruació no és un 'efecte normal de l'entrenament'. És un senyal que l'eix reproductiu està compromès.",
-                "L'hipoestrogenisme perllongat té efectes sobre l'os que poden no ser reversibles completament.",
-                "La intervenció principal és <strong>augmentar la disponibilitat energètica</strong> (més ingesta, menys despesa excessiva) i reduir l'estrès, no necessàriament abandonar la dansa."
-            ],
-            ex_title: "Exercici pràctic: Mite o realitat",
-            ex_content: "<p>Classificar les afirmacions següents com a 'mite' o 'realitat' i justificar amb l'evidència:</p><ol><li>'Si no em ve la regla és perquè entreno molt, és normal en ballarines.'</li><li>'L'amenorrea només afecta la fertilitat, no els ossos.'</li><li>'Menjar més i descansar pot restaurar el cicle sense deixar de ballar.'</li><li>'Si tinc fractures per estrès repetides, pot tenir relació amb la falta d'estrògens.'</li></ol><p style='margin-top:8px;'>Després, redactar una recomanació de 3 línies per a una companya que celebra no tenir la regla 'perquè així està més lleugera per ballar'.</p>",
-            source: "<em>Menses Requires Energy: A Review</em>; <em>Special problems of the female athlete</em>; revisió de factors de risc en ballarines de ballet d'elit."
-        },
-        s8_1: {
-            title: "8.1 Aprofundiment: Disponibilitat energètica i senyals endocrines",
-            sub: "Què passa quan la ingesta no cobreix la despesa",
-            s1_title: "El concepte de 'baixa disponibilitat energètica' (LEA)",
-            s1_list: [
-                "La LEA ocorre quan l'energia ingerida menys la gastada en exercici queda per sota del necessari per a funcions fisiològiques bàsiques.",
-                "El cos respon <strong>prioritzant funcions vitals</strong> i 'apagant' les que considera no essencials en aquell moment: reproducció (amenorrea), creixement, síntesi òssia.",
-                "Les hormones tiroïdals poden descendir (T3 baixa) com a mecanisme d'estalvi energètic, cosa que redueix encara més el metabolisme i perpetua el cicle."
-            ],
-            s2_title: "Pressió estètica i risc endocrí",
-            s2_list: [
-                "La pressió per un ideal corporal prim en dansa pot portar a restriccions calòriques cròniques.",
-                "Revisions sistemàtiques assenyalen una associació entre trastorns alimentaris, alteracions menstruals i baixa densitat mineral òssia en ballarines.",
-                "La conseqüència no és només estètica: és un desequilibri hormonal amb impacte en la salut òssia, la recuperació i el rendiment a llarg termini."
-            ],
-            img: "Cicle: restricció calòrica → baixa T3 i estrògens → menor rendiment → més restricció",
-            ex_title: "Exercici pràctic: Anàlisi d'un cicle de risc",
-            ex_content: "<p>Llegir el cas següent: 'Una ballarina vol estar més prima per a un paper principal. Redueix els àpats a una amanida al dia i augmenta els assajos a 5 hores. A les 6 setmanes, està més prima però es lesiona (fractura per estrès al peu). El metge li diu que té baixa densitat òssia.'</p><ol><li>Identificar almenys 3 senyals hormonals que probablement estiguin alterades.</li><li>Explicar la relació entre la restricció calòrica i la fractura per estrès.</li><li>Proposar un pla d'intervenció realista que no impliqui abandonar la dansa.</li></ol>",
-            source: "Revisió sobre trastorns alimentaris i densitat òssia en ballarines; <em>Menses Requires Energy</em>."
-        },
-        s9_1: {
-            title: "9.1 Aprofundiment: Melatonina, son i recuperació hormonal",
-            sub: "La intervenció més subestimada del ballarí",
-            s1_title: "Evidència sobre melatonina i son",
-            s1_list: [
-                "La melatonina exògena ha demostrat reduir la <strong>latència del son</strong> (temps per adormir-se) i augmentar el temps total de son en metaanàlisis.",
-                "La melatonina endògena es secreta en foscor i se suprimeix amb la llum, especialment la llum blava de pantalles.",
-                "La seva funció principal no és 'induir' el son directament, sinó <strong>sincronitzar el ritme circadià</strong> i assenyalar al cos que és moment de dormir."
-            ],
-            s2_title: "Hormona del creixement i son profund",
-            s2_list: [
-                "La GH s'allibera en polsos, principalment durant el son d'ones lentes (fases 3 i 4).",
-                "Participa en la reparació de teixits, la síntesi proteica muscular i la mobilització de greixos.",
-                "Un son fragmentat o insuficient redueix l'alliberament de GH i compromet la recuperació després d'assajos intensos."
-            ],
-            ex_title: "Exercici pràctic: Auditoria del son",
-            ex_content: "<p>Durant 5 dies, registrar:</p><ol><li>Hora d'anar a dormir i de llevar-se.</li><li>Ús de pantalles a l'hora prèvia a dormir (sí/no i tipus).</li><li>Nombre de despertars nocturns.</li><li>Sensació de descans en llevar-se (1-5).</li></ol><p style='margin-top:8px;'>En finalitzar, calcular la mitjana d'hores de son i correlacionar-la amb l'energia a l'assaig de l'endemà. Proposar <strong>una modificació concreta</strong> en la rutina nocturna i comprometre's a aplicar-la durant la setmana següent.</p>",
-            source: "Metaanàlisi sobre melatonina i qualitat del son; <em>Melatonin has been shown to synchronize the circadian rhythms and improve the onset, duration and quality of sleep</em>."
-        },
-        s10_1: {
-            title: "10.1 Aprofundiment: Integració i senyals de derivació mèdica",
-            sub: "Quan el professor ha d'actuar i quan derivar",
-            s1_title: "Límits del rol docent",
-            s1_list: [
-                "El professor de dansa no diagnostica ni tracta trastorns hormonals. La seva funció és <strong>observar, registrar i derivar</strong> quan calgui.",
-                "Senyals que justifiquen una conversa i possible derivació mèdica:",
-                "<ul style='margin-top:4px;'><li>Fatiga persistent que no millora amb descans durant més de 2-3 setmanes.</li><li>Pèrdua o guany de pes no intencionat en poc temps.</li><li>Absència de menstruació durant 3 mesos o més (en ballarines no embarassades).</li><li>Fractures per estrès repetides o lesions que no curen.</li><li>Canvis marcats d'ànim, fred/calor excessiu, alteracions de la gana.</li></ul>"
-            ],
-            s2_title: "Treball interdisciplinari",
-            s2_list: [
-                "L'equip ideal inclou metge de l'esport, nutricionista, fisioterapeuta i psicòleg de l'esport.",
-                "La comunicació entre professionals i el professor de dansa permet adaptar la càrrega de treball mentre s'investiga la causa dels símptomes.",
-                "L'objectiu no és retirar el ballarí de la dansa, sinó <strong>mantenir-lo ballant de forma sostenible</strong>."
-            ],
-            ex_title: "Exercici pràctic: Protocol d'observació i derivació",
-            ex_content: "<p>Dissenyar, en grups, un <strong>protocol senzill d'1 pàgina</strong> que un professor de dansa podria fer servir per registrar senyals d'alerta als seus alumnes. Ha d'incloure:</p><ol><li>3-4 indicadors observables a classe (ex. freqüència de lesions, canvis de pes visibles, absències per fatiga).</li><li>Un semàfor d'actuació: verd (normal), groc (observar i parlar), vermell (derivar).</li><li>Què dir i què NO dir a l'alumne en la conversa (ex. evitar diagnòstics, evitar comentaris sobre el cos).</li><li>A qui derivar segons el tipus de senyal.</li></ol><p style='margin-top:8px;'>Presentar el protocol a la resta de la classe i defensar les decisions preses.</p>",
-            source: "Síntesi de les revisions sobre salut del ballarí citades a les diapositives anteriors."
-        }
+/* ===== TRADUCCIONS ===== */
+const T = {
+  ca: {
+    check:"Comprova", correct:"✅ Correcte!", incorrect:"❌ Incorrecte. Resposta correcta: ",
+    select:"— Selecciona —", ex:"Exercici",
+    saved:"Sessió guardada correctament.", loaded:"Sessió recuperada.", noSession:"No hi ha cap sessió guardada.",
+    reset:"Sessió esborrada.", reviewOn:"Mode repàs activat: només es mostren els exercicis fallats.",
+    reviewOff:"Mode repàs desactivat: es mostren tots els exercicis.", reviewEmpty:"Encara no hi ha exercicis fallats per repassar.",
+    restorePrompt:"S'ha trobat una sessió guardada. Vols recuperar-la?", yes:"Sí, recupera", no:"No, comença de nou",
+    variantsOk:(c)=>`✔ Correcte. L'escriptura correcta és «${c}».`,
+    types:{fill:"Omple el buit",mc:"Elecció múltiple",match:"Relaciona",order:"Ordena",short:"Resposta curta",essay:"Raonament"},
+    demanarNom:"Escriu el teu nom i cognoms:",
+    missatgeLliurament:"L'arxiu en PDF del Sistema Hormonal i Dansa s'ha de fer arribar a la professora per email. També cal penjar una còpia a la intranet. També cal fer una còpia de l'arxiu JSON que guarda la feina feta.",
+    imprimirTitol:"Full de resultats · Sistema Hormonal i Dansa", imprimirAlumne:"Alumne/a:", imprimirData:"Data:",
+    imprimirResum:"Resum", imprimirTotal:"Total preguntes", imprimirFetes:"Respostes fetes", imprimirEncerts:"Encerts", imprimirPct:"Percentatge",
+    imprimirDetall:"Detall de preguntes", imprimirNum:"Núm.", imprimirPregunta:"Pregunta", imprimirResposta:"Resposta", imprimirCorrecta:"Correcta",
+    imprimirEncert:"Encert", imprimirSi:"Sí", imprimirNo:"No", imprimirPendent:"Pendent",
+    popupBlocked:"El navegador ha bloquejat la finestra d'impressió. Activa les finestres emergents.",
+    toolbar:{
+      save:"💾 Guardar sessió", load:"📂 Recuperar sessió", reset:"🗑️ Esborrar sessió",
+      review:"🔁 Repàs d'errors", print:"🖨 Imprimir", export:"📤 Exportar JSON", import:"📥 Importar JSON",
+      reviewExit:"🔁 Sortir del repàs"
     },
-    es: {
-        badge: "Ampliación",
-        source: "Fuentes:",
-        s1_1: {
-            title: "1.1 Profundización: Comunicación hormonal y ritmos biológicos",
-            sub: "Mecanismos de acción y su impacto en el horario dancístico",
-            s1_title: "Mecanismos de acción hormonal",
-            s1_list: [
-                "<strong>Hormonas liposolubles</strong> (esteroideas, tiroideas): atraviesan la membrana celular y actúan sobre receptores intracelulares, modificando la expresión génica. Su efecto es más lento pero duradero.",
-                "<strong>Hormonas hidrosolubles</strong> (peptídicas, catecolaminas): se unen a receptores de membrana y activan segundos mensajeros (AMPc, IP3). Su respuesta es rápida y de corta duración.",
-                "Esta diferencia explica por qué el cortisol (liposoluble) tarda más en manifestarse pero tiene efectos sostenidos, mientras que la adrenalina (hidrosoluble) actúa en segundos."
-            ],
-            s2_title: "Ritmos circadianos y rendimiento dancístico",
-            s2_list: [
-                "El cortisol sigue un ritmo circadiano marcado: pico matutino (aproximadamente 8:00) y descenso nocturno. Esto influye en la disponibilidad energética y la percepción de esfuerzo.",
-                "La temperatura corporal central alcanza su máximo entre las 16:00 y las 18:00, lo que favorece la potencia muscular y la flexibilidad.",
-                "La melatonina se eleva con la oscuridad y facilita el sueño; la exposición a pantallas antes de dormir la suprime."
-            ],
-            img: "Gráfico comparativo: curvas de cortisol, temperatura y melatonina a lo largo de 24 horas",
-            ex_title: "Ejercicio práctico: Mapa de ritmos personales",
-            ex_content: "<p>Durante una semana, el alumnado registrará cada día:</p><ol><li>Hora de acostarse y levantarse, y calidad percibida del sueño (1-5).</li><li>Nivel de energía en tres momentos del día: mañana, tarde y noche (1-5).</li><li>Momento del día en que se sintió más ágil durante el ensayo.</li></ol><p style='margin-top:8px;'>Con los datos, elaborar un gráfico personal y responder: ¿en qué franja horaria coincide tu pico de energía con el pico de temperatura corporal descrito en la teoría? ¿Ajustarías tus ensayos? Justifica la respuesta.</p>",
-            source: "Conceptos de fisiología endocrina general; <em>Melatonin has been shown to synchronize the circadian rhythms and improve sleep quality</em>."
-        },
-        s2_1: {
-            title: "2.1 Profundización: Tiroides y metabolismo energético",
-            sub: "T3, T4 y su papel en la adaptación al esfuerzo",
-            s1_title: "Funciones de las hormonas tiroideas en el músculo",
-            s1_list: [
-                "Las hormonas tiroideas (T3 y T4) regulan la tasa metabólica basal y son <strong>permisivas</strong> para la acción de otras hormonas: sin un nivel adecuado de T3, el músculo no responde óptimamente al entrenamiento.",
-                "Participan en la regulación del metabolismo oxidativo, la síntesis de proteínas contráctiles y la densidad mitocondrial.",
-                "Una revisión sobre el efecto de las hormonas tiroideas en el sistema cardiovascular y muscular señala que tanto el hipotiroidismo como el hipertiroidismo reducen la tolerancia al ejercicio."
-            ],
-            s2_title: "Implicaciones para el bailarín",
-            s2_list: [
-                "<strong>Hipotiroidismo:</strong> fatiga precoz, intolerancia al frío, recuperación lenta, sensación de pesadez muscular.",
-                "<strong>Hipertiroidismo:</strong> taquicardia, sudoración excesiva, pérdida de peso no intencionada, sensación de nerviosismo.",
-                "Ambas situaciones alteran la calidad del movimiento y deben evaluarse médicamente antes de atribuirlas a falta de forma física."
-            ],
-            img: "Esquema: eje hipotálamo-hipófisis-tiroides y retroalimentación negativa",
-            ex_title: "Ejercicio práctico: Señales de alerta tiroidea",
-            ex_content: "<p>En grupos de 3-4 personas, elaborar una lista de <strong>5 señales corporales</strong> que un bailarín podría notar durante una semana de ensayos intensos y que podrían confundirse con 'falta de entrenamiento' pero que, en realidad, sugieren una posible disfunción tiroidea.</p><p>Después, responder: ¿cuál sería el protocolo adecuado si un compañero presenta fatiga persistente + intolerancia al frío + recuperación lenta durante más de dos semanas? ¿A quién debería consultar y qué información debería llevar a la consulta?</p>",
-            source: "<em>Effect of thyroid hormones on cardiovascular and muscle systems and on exercise tolerance: a brief review</em>."
-        },
-        s2_2: {
-            title: "2.2 Profundización: Páncreas endocrino y homeostasis glucémica",
-            sub: "Insulina, glucagón y el eje hígado-músculo durante la danza",
-            s1_title: "Mecanismo de regulación durante el ejercicio",
-            s1_list: [
-                "En ejercicio de intensidad moderada, la secreción de <strong>glucagón aumenta</strong> y la de <strong>insulina disminuye</strong>.",
-                "Este patrón es crítico para mantener la glucemia: el glucagón estimula la glucogenólisis hepática y la gluconeogénesis, mientras que la caída de insulina permite la movilización de ácidos grasos libres del tejido adiposo.",
-                "La revisión de Wasserman et al. destaca que la disposición anatómica del páncreas (drenaje a la vena porta) permite que estas hormonas regulen directamente el metabolismo hepático durante el esfuerzo."
-            ],
-            s2_title: "Aplicación en danza",
-            s2_list: [
-                "En clases de danza contemporánea de 90 minutos, el equilibrio insulina-glucagón permite mantener la glucemia estable si la ingesta previa fue adecuada.",
-                "Un ayuno prolongado antes del ensayo puede comprometer la respuesta del glucagón y acelerar la fatiga."
-            ],
-            img: "Diagrama: eje páncreas-hígado durante ejercicio moderado",
-            ex_title: "Ejercicio práctico: Simulación de elecciones nutricionales",
-            ex_content: "<p>Se plantean tres escenarios antes de un ensayo de 2 horas:</p><ol><li><strong>Escenario A:</strong> Ayuno desde la noche anterior.</li><li><strong>Escenario B:</strong> Desayuno rico en hidratos de carbono 2 horas antes (avena + fruta).</li><li><strong>Escenario C:</strong> Comida copiosa 30 minutos antes (pasta abundante + salsa).</li></ol><p style='margin-top:8px;'>Para cada escenario, predecir qué ocurrirá con la insulina y el glucagón durante el ensayo, y cómo afectará a la energía percibida. Justificar con los mecanismos explicados y proponer cuál es la opción más favorable.</p>",
-            source: "<em>Role of the endocrine pancreas in control of fuel metabolism by the liver during exercise</em>."
-        },
-        s3_1: {
-            title: "3.1 Profundización: Evidencia sobre cortisol y catecolaminas en escena",
-            sub: "Estudios comparativos entre bailarines expertos y noveles",
-            s1_title: "Hallazgos del estudio de referencia",
-            s1_list: [
-                "Un estudio comparó bailarines con más de 5 años de experiencia (expertos) frente a bailarines con menos de 5 años (noveles) en tres momentos: reposo, antes y después de una actuación.",
-                "<strong>Cortisol:</strong> aumentó progresivamente en ambos grupos (reposo → pre → post). Los expertos mostraron niveles significativamente más altos que los noveles después de la actuación.",
-                "<strong>Noradrenalina:</strong> los expertos presentaron niveles significativamente más altos antes de la actuación en comparación con los noveles.",
-                "<strong>Adrenalina:</strong> no se encontraron diferencias significativas entre grupos."
-            ],
-            s2_title: "Interpretación para la práctica dancística",
-            s2_list: [
-                "La mayor respuesta de cortisol en expertos sugiere una <strong>mayor activación fisiológica</strong> ante la demanda escénica, posiblemente relacionada con una mayor implicación emocional y física en la performance.",
-                "La noradrenalina elevada pre-actuación en expertos refleja una preparación neuroendocrina más intensa para el esfuerzo inminente.",
-                "Estos datos no indican que los noveles 'no se estresen', sino que la respuesta hormonal se modula con la experiencia y el significado atribuido a la actuación."
-            ],
-            ex_title: "Ejercicio práctico: Análisis de gráfico",
-            ex_content: "<p>Se proporciona al alumnado un gráfico simplificado con los datos del estudio (cortisol en los tres momentos, dos grupos). A partir de él, responder:</p><ol><li>¿En qué momento se observa la mayor diferencia entre grupos? ¿Por qué?</li><li>¿Qué implicaciones tiene para el calentamiento pre-actuación de bailarines noveles frente a expertos?</li><li>Si fueras profesor/a de danza, ¿modificarías el protocolo de preparación para una actuación según la experiencia del bailarín? Justifica.</li></ol>",
-            source: "<em>The Analysis of Stress Hormone Before and After Dance Performance according to the Career</em>."
-        },
-        s4_1: {
-            title: "4.1 Profundización: Cascada hormonal de la movilización de sustratos",
-            sub: "Del glucógeno hepático a la oxidación de grasas",
-            s1_title: "Secuencia de eventos durante el ejercicio moderado",
-            s1_list: [
-                "<strong>Minuto 0-5:</strong> Caída de insulina; el glucagón comienza a elevarse. El hígado inicia glucogenólisis para mantener la glucemia.",
-                "<strong>Minuto 5-20:</strong> El glucagón estimula la gluconeogénesis hepática a partir de aminoácidos y lactato. La lipólisis del tejido adiposo se activa por la baja insulina.",
-                "<strong>Minuto 20-60:</strong> Los ácidos grasos libres (NEFA) llegan al hígado y al músculo. El glucagón favorece la oxidación de NEFA en el hígado, preservando glucógeno para el músculo activo.",
-                "<strong>Más de 60 minutos:</strong> La contribución de las grasas aumenta progresivamente; el glucógeno muscular se economiza. Este es el fundamento de la resistencia aeróbica en danza contemporánea."
-            ],
-            s2_title: "El papel de la insulina en el músculo",
-            s2_list: [
-                "Durante el ejercicio, la insulina baja permite que el músculo capte glucosa por vía independiente de insulina (GLUT-4 translocado por la contracción).",
-                "Esta adaptación es clave para que el bailarín pueda utilizar glucosa sanguínea sin necesidad de un pico insulínico."
-            ],
-            img: "Esquema: cascada glucagón → glucogenólisis → gluconeogénesis → oxidación de grasas",
-            ex_title: "Ejercicio práctico: Línea temporal metabólica",
-            ex_content: "<p>Dibujar una línea temporal de 0 a 90 minutos de ensayo. En ella, representar con colores:</p><ol><li>Nivel de insulina (curva descendente).</li><li>Nivel de glucagón (curva ascendente).</li><li>Contribución energética: glucógeno vs. grasas (dos áreas que se cruzan).</li></ol><p style='margin-top:8px;'>Después, marcar en la línea temporal el momento en que el bailarín debería ingerir una pequeña cantidad de hidratos de carbono si el ensayo se prolonga más de 90 minutos. Justificar con los mecanismos hormonales estudiados.</p>",
-            source: "<em>Role of the endocrine pancreas in control of fuel metabolism by the liver during exercise</em>."
-        },
-        s5_1: {
-            title: "5.1 Profundización: Intervención sobre la respuesta de estrés",
-            sub: "Del cortisol elevado a la regulación consciente",
-            s1_title: "Por qué la percepción importa",
-            s1_list: [
-                "La respuesta de cortisol no depende solo de la intensidad del estresor, sino de la <strong>valoración cognitiva</strong> que el bailarín hace de la situación.",
-                "Si la actuación se percibe como una <strong>amenaza</strong> (miedo al fracaso, juicio externo), el cortisol se eleva más y la ansiedad aumenta.",
-                "Si se percibe como un <strong>desafío</strong> (oportunidad de mostrar el trabajo, reto asumible), la respuesta hormonal es más moderada y el rendimiento mejora.",
-                "La satisfacción de las necesidades psicológicas básicas (autonomía, competencia, relación) se asocia con respuestas de cortisol más adaptativas en contextos de danza."
-            ],
-            s2_title: "Estrategias con base fisiológica",
-            s2_list: [
-                "<strong>Respiración diafragmática lenta (4-6 por minuto):</strong> activa el nervio vago y contrarresta la activación simpática.",
-                "<strong>Calentamiento estructurado:</strong> eleva la temperatura muscular y modula la percepción de preparación, reduciendo la incertidumbre.",
-                "<strong>Rutina pre-actuación fija:</strong> la previsibilidad reduce la carga cognitiva y la respuesta de estrés."
-            ],
-            ex_title: "Ejercicio práctico: Diseño de una rutina pre-actuación",
-            ex_content: "<p>En parejas, diseñar una rutina de 10 minutos previa a una actuación que incluya:</p><ol><li>2 minutos de respiración controlada (especificar ritmo).</li><li>5 minutos de calentamiento articular y muscular.</li><li>3 minutos de visualización positiva (describir qué se visualiza).</li></ol><p style='margin-top:8px;'>Después, intercambiar la rutina con otra pareja y evaluarla según estos criterios: ¿reduce la incertidumbre? ¿Activa el cuerpo sin generar fatiga? ¿Es realista en el contexto de un espectáculo?</p>",
-            source: "<em>Stress hormones in dance performance</em>; hallazgos sobre necesidades psicológicas básicas y cortisol en contextos de danza."
-        },
-        s6_1: {
-            title: "6.1 Profundización: Tiroides, rendimiento y señales de alarma",
-            sub: "Cuando el metabolismo no acompaña",
-            s1_title: "Efectos del estado tiroideo en el rendimiento dancístico",
-            s1_list: [
-                "La revisión de Gonçalves et al. concluye que las alteraciones tiroideas (tanto por exceso como por defecto) comprometen la tolerancia al ejercicio y la función muscular.",
-                "<strong>Hipotiroidismo:</strong> reduce la capacidad oxidativa muscular, enlentece la relajación muscular y disminuye la potencia. El bailarín puede sentir que 'le faltan fuerzas' sin causa aparente.",
-                "<strong>Hipertiroidismo:</strong> acelera el metabolismo basal, puede provocar pérdida de peso y masa muscular, taquicardia y fatiga paradójica (sensación de agitación con agotamiento rápido)."
-            ],
-            s2_title: "Diferencia entre fatiga normal y fatiga tiroidea",
-            s2_list: [
-                "<strong>Fatiga normal:</strong> mejora con descanso, nutrición e hidratación; se relaciona con la carga de entrenamiento.",
-                "<strong>Fatiga tiroidea:</strong> persiste a pesar del descanso, se acompaña de otros signos (frío/calor excesivo, cambios de peso, alteraciones del ánimo, estreñimiento o diarrea)."
-            ],
-            ex_title: "Ejercicio práctico: Caso clínico simulado",
-            ex_content: "<p>Una bailarina de 22 años refiere: 'Desde hace un mes me cuesta mucho terminar los ensayos. Antes aguantaba 3 horas y ahora a las 2 estoy agotada. Tengo frío en clase cuando las demás están bien. He engordado 2 kg sin cambiar la dieta. Duermo 8 horas pero me levanto cansada.'</p><ol><li>¿Qué señales sugieren una posible disfunción tiroidea?</li><li>¿Qué otras causas habría que descartar antes de concluir que es tiroides?</li><li>¿Qué recomendación darías a esta bailarina como profesor/a?</li><li>¿Qué análisis solicitarías al médico y por qué?</li></ol>",
-            source: "<em>Effect of thyroid hormones on cardiovascular and muscle systems and on exercise tolerance: a brief review</em>."
-        },
-        s7_1: {
-            title: "7.1 Profundización: Amenorrea hipotalámica funcional en danza",
-            sub: "Cuando el cuerpo 'apaga' la función reproductiva por falta de energía",
-            s1_title: "Mecanismo fisiopatológico",
-            s1_list: [
-                "La <strong>amenorrea hipotalámica funcional</strong> es frecuente en deportes estéticos como el ballet y la danza.",
-                "Se produce por una supresión del generador de pulsos de GnRH en el hipotálamo, generalmente por <strong>baja disponibilidad energética</strong> (ingesta insuficiente para el gasto) y/o estrés elevado.",
-                "La consecuencia es un hipoestrogenismo que afecta a la salud ósea: menor densidad mineral ósea y mayor riesgo de fracturas por estrés.",
-                "Estudios en bailarinas de ballet elite confirman una alta prevalencia de menarquia tardía e irregularidades menstruales."
-            ],
-            s2_title: "Por qué no debe normalizarse",
-            s2_list: [
-                "La ausencia de menstruación no es un 'efecto normal del entrenamiento'. Es una señal de que el eje reproductivo está comprometido.",
-                "El hipoestrogenismo prolongado tiene efectos sobre el hueso que pueden no ser reversibles completamente.",
-                "La intervención principal es <strong>aumentar la disponibilidad energética</strong> (más ingesta, menos gasto excesivo) y reducir el estrés, no necesariamente abandonar la danza."
-            ],
-            ex_title: "Ejercicio práctico: Mito o realidad",
-            ex_content: "<p>Clasificar las siguientes afirmaciones como 'mito' o 'realidad' y justificar con la evidencia:</p><ol><li>'Si no me viene la regla es porque entreno mucho, es normal en bailarinas.'</li><li>'La amenorrea solo afecta a la fertilidad, no a los huesos.'</li><li>'Comer más y descansar puede restaurar el ciclo sin dejar de bailar.'</li><li>'Si tengo fracturas por estrés repetidas, puede tener relación con la falta de estrógenos.'</li></ol><p style='margin-top:8px;'>Después, redactar una recomendación de 3 líneas para una compañera que celebra no tener la regla 'porque así está más ligera para bailar'.</p>",
-            source: "<em>Menses Requires Energy: A Review</em>; <em>Special problems of the female athlete</em>; revisión de factores de riesgo en bailarinas de ballet elite."
-        },
-        s8_1: {
-            title: "8.1 Profundización: Disponibilidad energética y señales endocrinas",
-            sub: "Qué ocurre cuando la ingesta no cubre el gasto",
-            s1_title: "El concepto de 'baja disponibilidad energética' (LEA)",
-            s1_list: [
-                "La LEA ocurre cuando la energía ingerida menos la gastada en ejercicio queda por debajo de lo necesario para funciones fisiológicas básicas.",
-                "El cuerpo responde <strong>priorizando funciones vitales</strong> y 'apagando' las que considera no esenciales en ese momento: reproducción (amenorrea), crecimiento, síntesis ósea.",
-                "Las hormonas tiroideas pueden descender (T3 baja) como mecanismo de ahorro energético, lo que reduce aún más el metabolismo y perpetúa el ciclo."
-            ],
-            s2_title: "Presión estética y riesgo endocrino",
-            s2_list: [
-                "La presión por un ideal corporal delgado en danza puede llevar a restricciones calóricas crónicas.",
-                "Revisiones sistemáticas señalan una asociación entre trastornos alimentarios, alteraciones menstruales y baja densidad mineral ósea en bailarinas.",
-                "La consecuencia no es solo estética: es un desequilibrio hormonal con impacto en la salud ósea, la recuperación y el rendimiento a largo plazo."
-            ],
-            img: "Ciclo: restricción calórica → baja T3 y estrógenos → menor rendimiento → más restricción",
-            ex_title: "Ejercicio práctico: Análisis de un ciclo de riesgo",
-            ex_content: "<p>Leer el siguiente caso: 'Una bailarina quiere estar más delgada para un papel principal. Reduce sus comidas a una ensalada al día y aumenta los ensayos a 5 horas. A las 6 semanas, está más delgada pero se lesiona (fractura por estrés en el pie). El médico le dice que tiene baja densidad ósea.'</p><ol><li>Identificar al menos 3 señales hormonales que probablemente estén alteradas.</li><li>Explicar la relación entre la restricción calórica y la fractura por estrés.</li><li>Proponer un plan de intervención realista que no implique abandonar la danza.</li></ol>",
-            source: "Revisión sobre trastornos alimentarios y densidad ósea en bailarinas; <em>Menses Requires Energy</em>."
-        },
-        s9_1: {
-            title: "9.1 Profundización: Melatonina, sueño y recuperación hormonal",
-            sub: "La intervención más subestimada del bailarín",
-            s1_title: "Evidencia sobre melatonina y sueño",
-            s1_list: [
-                "La melatonina exógena ha demostrado reducir la <strong>latencia del sueño</strong> (tiempo para dormirse) y aumentar el tiempo total de sueño en metaanálisis.",
-                "La melatonina endógena se secreta en oscuridad y se suprime con la luz, especialmente la luz azul de pantallas.",
-                "Su función principal no es 'inducir' el sueño directamente, sino <strong>sincronizar el ritmo circadiano</strong> y señalar al cuerpo que es momento de dormir."
-            ],
-            s2_title: "Hormona del crecimiento y sueño profundo",
-            s2_list: [
-                "La GH se libera en pulsos, principalmente durante el sueño de ondas lentas (fases 3 y 4).",
-                "Participa en la reparación de tejidos, la síntesis proteica muscular y la movilización de grasas.",
-                "Un sueño fragmentado o insuficiente reduce la liberación de GH y compromete la recuperación tras ensayos intensos."
-            ],
-            ex_title: "Ejercicio práctico: Auditoría del sueño",
-            ex_content: "<p>Durante 5 días, registrar:</p><ol><li>Hora de acostarse y de levantarse.</li><li>Uso de pantallas en la hora previa a dormir (sí/no y tipo).</li><li>Número de despertares nocturnos.</li><li>Sensación de descanso al levantarse (1-5).</li></ol><p style='margin-top:8px;'>Al finalizar, calcular el promedio de horas de sueño y correlacionarlo con la energía en el ensayo del día siguiente. Proponer <strong>una modificación concreta</strong> en la rutina nocturna y comprometerse a aplicarla durante la siguiente semana.</p>",
-            source: "Metaanálisis sobre melatonina y calidad del sueño; <em>Melatonin has been shown to synchronize the circadian rhythms and improve the onset, duration and quality of sleep</em>."
-        },
-        s10_1: {
-            title: "10.1 Profundización: Integración y señales de derivación médica",
-            sub: "Cuándo el profesor debe actuar y cuándo derivar",
-            s1_title: "Límites del rol docente",
-            s1_list: [
-                "El profesor de danza no diagnostica ni trata trastornos hormonales. Su función es <strong>observar, registrar y derivar</strong> cuando sea necesario.",
-                "Señales que justifican una conversación y posible derivación médica:",
-                "<ul style='margin-top:4px;'><li>Fatiga persistente que no mejora con descanso durante más de 2-3 semanas.</li><li>Pérdida o ganancia de peso no intencionada en poco tiempo.</li><li>Ausencia de menstruación durante 3 meses o más (en bailarinas no embarazadas).</li><li>Fracturas por estrés repetidas o lesiones que no curan.</li><li>Cambios marcados de ánimo, frío/calor excesivo, alteraciones del apetito.</li></ul>"
-            ],
-            s2_title: "Trabajo interdisciplinar",
-            s2_list: [
-                "El equipo ideal incluye médico del deporte, nutricionista, fisioterapeuta y psicólogo del deporte.",
-                "La comunicación entre profesionales y el profesor de danza permite adaptar la carga de trabajo mientras se investiga la causa de los síntomas.",
-                "El objetivo no es retirar al bailarín de la danza, sino <strong>mantenerlo bailando de forma sostenible</strong>."
-            ],
-            ex_title: "Ejercicio práctico: Protocolo de observación y derivación",
-            ex_content: "<p>Diseñar, en grupos, un <strong>protocolo sencillo de 1 página</strong> que un profesor de danza podría usar para registrar señales de alerta en sus alumnos. Debe incluir:</p><ol><li>3-4 indicadores observables en clase (ej. frecuencia de lesiones, cambios de peso visibles, ausencias por fatiga).</li><li>Un semáforo de actuación: verde (normal), amarillo (observar y hablar), rojo (derivar).</li><li>Qué decir y qué NO decir al alumno en la conversación (ej. evitar diagnósticos, evitar comentarios sobre el cuerpo).</li><li>A quién derivar según el tipo de señal.</li></ol><p style='margin-top:8px;'>Presentar el protocolo al resto de la clase y defender las decisiones tomadas.</p>",
-            source: "Síntesis de las revisiones sobre salud del bailarín citadas en las diapositivas anteriores."
-        }
+    "howto-titol":"ℹ️ Funcionament resumit — com utilitzar aquesta activitat",
+    "howto-pas1-titol":"1. Idioma","howto-pas1-text":"Canvia entre <b>català</b>, <b>castellà</b> i <b>anglès</b>.",
+    "howto-pas2-titol":"2. Tipus d'exercici","howto-pas2-text":"5 tipus: <b>omplir buits</b>, <b>elecció múltiple</b>, <b>relacionar</b>, <b>ordenar</b> i de <b>raonament</b>.",
+    "howto-pas3-titol":"3. Comprovar","howto-pas3-text":"El botó <b>Comprova</b> corregeix. En raonament es validen <b>paraules clau</b>.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Verd = correcte, vermell = incorrecte amb la resposta correcta o model.",
+    "howto-pas5-titol":"5. Repàs d'errors","howto-pas5-text":"El botó <b>🔁 Repàs d'errors</b> amaga els encertats i mostra només els fallats.",
+    "howto-pas6-titol":"6. Guardar / Recuperar","howto-pas6-text":"<b>💾 Guardar</b> desa al navegador. <b>📂 Recuperar</b> restaura. <b>🗑️ Esborrar</b> elimina.",
+    "howto-pas7-titol":"7. Imprimir / Exportar / Importar","howto-pas7-text":"<b>🖨 Imprimir</b> genera full de resultats. <b>📤 Exportar</b> descarrega JSON. <b>📥 Importar</b> carrega un JSON exportat.",
+    "howto-enviar-titol":"📤 Com enviar la feina a la professora",
+    "howto-enviar-intro":"Un cop hagis acabat l'activitat, fes aquests <b>3 passos</b>:",
+    "howto-enviar-pas1":"<b>Guarda la sessió.</b> Prem <b>💾 Guardar sessió</b> i escriu el teu <b>nom i cognoms</b>. Així el PDF i el JSON sortiran amb el teu nom.",
+    "howto-enviar-pas2":"<b>Penja el PDF a la carpeta compartida.</b> Prem <b>🖨 Imprimir</b>, tria <b>\"Desa com a PDF\"</b>, desa'l com a <code>cognom_nom_t6.pdf</code> i puja'l a la carpeta de la intranet.",
+    "howto-enviar-pas3":"<b>Envia el JSON per correu.</b> Prem <b>📤 Exportar JSON</b>, desa'l com a <code>cognom_nom_t6.json</code> i envia'l adjunt a la professora.",
+    "howto-enviar-avis":"<b>⚠️ Important:</b> treballa sempre des del <b>mateix navegador i el mateix ordinador</b>. Si canvies d'equip, exporta el JSON abans de marxar i importa'l a l'altre amb <b>📥 Importar JSON</b>.",
+    "howto-legend":"<b>Consell:</b> fes servir el <b>Repàs d'errors</b>. Les dades es guarden a <code>localStorage</code>."
+  },
+  es: {
+    check:"Comprobar", correct:"✅ ¡Correcto!", incorrect:"❌ Incorrecto. Respuesta correcta: ",
+    select:"— Selecciona —", ex:"Ejercicio",
+    saved:"Sesión guardada correctamente.", loaded:"Sesión recuperada.", noSession:"No hay ninguna sesión guardada.",
+    reset:"Sesión borrada.", reviewOn:"Modo repaso activado: solo se muestran los ejercicios fallados.",
+    reviewOff:"Modo repaso desactivado: se muestran todos los ejercicios.", reviewEmpty:"Todavía no hay ejercicios fallados para repasar.",
+    restorePrompt:"Se ha encontrado una sesión guardada. ¿Quieres recuperarla?", yes:"Sí, recuperar", no:"No, empezar de nuevo",
+    variantsOk:(c)=>`✔ Correcto. La escritura correcta es «${c}».`,
+    types:{fill:"Rellenar hueco",mc:"Elección múltiple",match:"Relacionar",order:"Ordenar",short:"Respuesta corta",essay:"Razonamiento"},
+    demanarNom:"Escribe tu nombre y apellidos:",
+    missatgeLliurament:"El archivo en PDF del Sistema Hormonal y Danza debe hacerse llegar a la profesora por email. También hay que colgar una copia en la intranet. También hay que hacer una copia del archivo JSON.",
+    imprimirTitol:"Hoja de resultados · Sistema Hormonal y Danza", imprimirAlumne:"Alumno/a:", imprimirData:"Fecha:",
+    imprimirResum:"Resumen", imprimirTotal:"Total preguntas", imprimirFetes:"Respuestas hechas", imprimirEncerts:"Aciertos", imprimirPct:"Porcentaje",
+    imprimirDetall:"Detalle de preguntas", imprimirNum:"N.º", imprimirPregunta:"Pregunta", imprimirResposta:"Respuesta", imprimirCorrecta:"Correcta",
+    imprimirEncert:"Acierto", imprimirSi:"Sí", imprimirNo:"No", imprimirPendent:"Pendiente",
+    popupBlocked:"El navegador ha bloqueado la ventana de impresión.",
+    toolbar:{
+      save:"💾 Guardar sesión", load:"📂 Recuperar sesión", reset:"🗑️ Borrar sesión",
+      review:"🔁 Repaso de errores", print:"🖨 Imprimir", export:"📤 Exportar JSON", import:"📥 Importar JSON",
+      reviewExit:"🔁 Salir del repaso"
     },
-    en: {
-        badge: "Expansion",
-        source: "Sources:",
-        s1_1: {
-            title: "1.1 Deep dive: Hormonal communication and biological rhythms",
-            sub: "Mechanisms of action and their impact on dance schedules",
-            s1_title: "Mechanisms of hormonal action",
-            s1_list: [
-                "<strong>Fat-soluble hormones</strong> (steroid, thyroid): cross the cell membrane and act on intracellular receptors, modifying gene expression. Their effect is slower but longer-lasting.",
-                "<strong>Water-soluble hormones</strong> (peptide, catecholamines): bind to membrane receptors and activate second messengers (cAMP, IP3). Their response is fast and short-lived.",
-                "This difference explains why cortisol (fat-soluble) takes longer to manifest but has sustained effects, while adrenaline (water-soluble) acts within seconds."
-            ],
-            s2_title: "Circadian rhythms and dance performance",
-            s2_list: [
-                "Cortisol follows a marked circadian rhythm: morning peak (around 8:00) and nocturnal decline. This influences energy availability and perceived exertion.",
-                "Core body temperature peaks between 16:00 and 18:00, which favors muscle power and flexibility.",
-                "Melatonin rises with darkness and facilitates sleep; exposure to screens before bed suppresses it."
-            ],
-            img: "Comparative chart: cortisol, temperature and melatonin curves over 24 hours",
-            ex_title: "Practical exercise: Personal rhythm map",
-            ex_content: "<p>For one week, students will record each day:</p><ol><li>Bedtime and wake-up time, and perceived sleep quality (1-5).</li><li>Energy level at three times of day: morning, afternoon and night (1-5).</li><li>Time of day when they felt most agile during rehearsal.</li></ol><p style='margin-top:8px;'>Using the data, create a personal chart and answer: in which time slot does your energy peak coincide with the body temperature peak described in theory? Would you adjust your rehearsals? Justify your answer.</p>",
-            source: "General endocrine physiology concepts; <em>Melatonin has been shown to synchronize the circadian rhythms and improve sleep quality</em>."
-        },
-        s2_1: {
-            title: "2.1 Deep dive: Thyroid and energy metabolism",
-            sub: "T3, T4 and their role in adaptation to exertion",
-            s1_title: "Functions of thyroid hormones in muscle",
-            s1_list: [
-                "Thyroid hormones (T3 and T4) regulate basal metabolic rate and are <strong>permissive</strong> for the action of other hormones: without adequate T3 levels, muscle does not respond optimally to training.",
-                "They participate in regulating oxidative metabolism, contractile protein synthesis and mitochondrial density.",
-                "A review on the effect of thyroid hormones on the cardiovascular and muscular systems indicates that both hypothyroidism and hyperthyroidism reduce exercise tolerance."
-            ],
-            s2_title: "Implications for the dancer",
-            s2_list: [
-                "<strong>Hypothyroidism:</strong> early fatigue, cold intolerance, slow recovery, feeling of muscle heaviness.",
-                "<strong>Hyperthyroidism:</strong> tachycardia, excessive sweating, unintentional weight loss, feeling of nervousness.",
-                "Both situations alter movement quality and must be medically evaluated before attributing them to lack of fitness."
-            ],
-            img: "Diagram: hypothalamus-pituitary-thyroid axis and negative feedback",
-            ex_title: "Practical exercise: Thyroid warning signs",
-            ex_content: "<p>In groups of 3-4 people, make a list of <strong>5 bodily signs</strong> that a dancer might notice during a week of intense rehearsals and that could be confused with 'lack of training' but actually suggest a possible thyroid dysfunction.</p><p>Then answer: what would be the appropriate protocol if a classmate presents persistent fatigue + cold intolerance + slow recovery for more than two weeks? Who should they consult and what information should they bring to the consultation?</p>",
-            source: "<em>Effect of thyroid hormones on cardiovascular and muscle systems and on exercise tolerance: a brief review</em>."
-        },
-        s2_2: {
-            title: "2.2 Deep dive: Endocrine pancreas and glycemic homeostasis",
-            sub: "Insulin, glucagon and the liver-muscle axis during dance",
-            s1_title: "Regulation mechanism during exercise",
-            s1_list: [
-                "In moderate-intensity exercise, <strong>glucagon secretion increases</strong> and <strong>insulin decreases</strong>.",
-                "This pattern is critical for maintaining glycemia: glucagon stimulates hepatic glycogenolysis and gluconeogenesis, while the drop in insulin allows mobilization of free fatty acids from adipose tissue.",
-                "Wasserman et al.'s review highlights that the anatomical arrangement of the pancreas (drainage to the portal vein) allows these hormones to directly regulate hepatic metabolism during exertion."
-            ],
-            s2_title: "Application in dance",
-            s2_list: [
-                "In 90-minute contemporary dance classes, the insulin-glucagon balance keeps glycemia stable if prior intake was adequate.",
-                "Prolonged fasting before rehearsal can compromise the glucagon response and accelerate fatigue."
-            ],
-            img: "Diagram: pancreas-liver axis during moderate exercise",
-            ex_title: "Practical exercise: Nutritional choice simulation",
-            ex_content: "<p>Three scenarios are proposed before a 2-hour rehearsal:</p><ol><li><strong>Scenario A:</strong> Fasting since the previous night.</li><li><strong>Scenario B:</strong> Carbohydrate-rich breakfast 2 hours before (oats + fruit).</li><li><strong>Scenario C:</strong> Copious meal 30 minutes before (abundant pasta + sauce).</li></ol><p style='margin-top:8px;'>For each scenario, predict what will happen to insulin and glucagon during rehearsal, and how it will affect perceived energy. Justify with the mechanisms explained and propose which is the most favorable option.</p>",
-            source: "<em>Role of the endocrine pancreas in control of fuel metabolism by the liver during exercise</em>."
-        },
-        s3_1: {
-            title: "3.1 Deep dive: Evidence on cortisol and catecholamines on stage",
-            sub: "Comparative studies between expert and novice dancers",
-            s1_title: "Findings of the reference study",
-            s1_list: [
-                "A study compared dancers with more than 5 years of experience (experts) versus dancers with less than 5 years (novices) at three moments: rest, before and after a performance.",
-                "<strong>Cortisol:</strong> increased progressively in both groups (rest → pre → post). Experts showed significantly higher levels than novices after the performance.",
-                "<strong>Noradrenaline:</strong> experts had significantly higher levels before the performance compared to novices.",
-                "<strong>Adrenaline:</strong> no significant differences were found between groups."
-            ],
-            s2_title: "Interpretation for dance practice",
-            s2_list: [
-                "The greater cortisol response in experts suggests <strong>greater physiological activation</strong> in response to stage demands, possibly related to greater emotional and physical involvement in the performance.",
-                "Elevated pre-performance noradrenaline in experts reflects a more intense neuroendocrine preparation for imminent exertion.",
-                "These data do not indicate that novices 'don't get stressed', but that the hormonal response is modulated by experience and the meaning attributed to the performance."
-            ],
-            ex_title: "Practical exercise: Chart analysis",
-            ex_content: "<p>Students are provided with a simplified chart of the study data (cortisol at three moments, two groups). Based on it, answer:</p><ol><li>At what moment is the greatest difference between groups observed? Why?</li><li>What implications does this have for pre-performance warm-up of novice versus expert dancers?</li><li>If you were a dance teacher, would you modify the preparation protocol for a performance depending on the dancer's experience? Justify.</li></ol>",
-            source: "<em>The Analysis of Stress Hormone Before and After Dance Performance according to the Career</em>."
-        },
-        s4_1: {
-            title: "4.1 Deep dive: Hormonal cascade of substrate mobilization",
-            sub: "From hepatic glycogen to fat oxidation",
-            s1_title: "Sequence of events during moderate exercise",
-            s1_list: [
-                "<strong>Minute 0-5:</strong> Insulin drop; glucagon begins to rise. The liver initiates glycogenolysis to maintain glycemia.",
-                "<strong>Minute 5-20:</strong> Glucagon stimulates hepatic gluconeogenesis from amino acids and lactate. Adipose tissue lipolysis is activated by low insulin.",
-                "<strong>Minute 20-60:</strong> Free fatty acids (NEFA) reach the liver and muscle. Glucagon favors NEFA oxidation in the liver, preserving glycogen for active muscle.",
-                "<strong>More than 60 minutes:</strong> Fat contribution progressively increases; muscle glycogen is economized. This is the basis of aerobic endurance in contemporary dance."
-            ],
-            s2_title: "The role of insulin in muscle",
-            s2_list: [
-                "During exercise, low insulin allows muscle to take up glucose via an insulin-independent pathway (GLUT-4 translocated by contraction).",
-                "This adaptation is key for the dancer to use blood glucose without needing an insulin spike."
-            ],
-            img: "Diagram: glucagon cascade → glycogenolysis → gluconeogenesis → fat oxidation",
-            ex_title: "Practical exercise: Metabolic timeline",
-            ex_content: "<p>Draw a timeline from 0 to 90 minutes of rehearsal. On it, represent with colors:</p><ol><li>Insulin level (descending curve).</li><li>Glucagon level (ascending curve).</li><li>Energy contribution: glycogen vs. fats (two intersecting areas).</li></ol><p style='margin-top:8px;'>Then, mark on the timeline the moment when the dancer should ingest a small amount of carbohydrates if the rehearsal extends beyond 90 minutes. Justify with the hormonal mechanisms studied.</p>",
-            source: "<em>Role of the endocrine pancreas in control of fuel metabolism by the liver during exercise</em>."
-        },
-        s5_1: {
-            title: "5.1 Deep dive: Intervention on the stress response",
-            sub: "From elevated cortisol to conscious regulation",
-            s1_title: "Why perception matters",
-            s1_list: [
-                "The cortisol response depends not only on stressor intensity, but on the <strong>cognitive appraisal</strong> the dancer makes of the situation.",
-                "If the performance is perceived as a <strong>threat</strong> (fear of failure, external judgment), cortisol rises more and anxiety increases.",
-                "If perceived as a <strong>challenge</strong> (opportunity to show the work, manageable challenge), the hormonal response is more moderate and performance improves.",
-                "Satisfaction of basic psychological needs (autonomy, competence, relatedness) is associated with more adaptive cortisol responses in dance contexts."
-            ],
-            s2_title: "Physiologically-based strategies",
-            s2_list: [
-                "<strong>Slow diaphragmatic breathing (4-6 per minute):</strong> activates the vagus nerve and counteracts sympathetic activation.",
-                "<strong>Structured warm-up:</strong> raises muscle temperature and modulates perception of readiness, reducing uncertainty.",
-                "<strong>Fixed pre-performance routine:</strong> predictability reduces cognitive load and the stress response."
-            ],
-            ex_title: "Practical exercise: Designing a pre-performance routine",
-            ex_content: "<p>In pairs, design a 10-minute routine before a performance that includes:</p><ol><li>2 minutes of controlled breathing (specify rhythm).</li><li>5 minutes of joint and muscle warm-up.</li><li>3 minutes of positive visualization (describe what is visualized).</li></ol><p style='margin-top:8px;'>Then, exchange the routine with another pair and evaluate it according to these criteria: does it reduce uncertainty? Does it activate the body without generating fatigue? Is it realistic in the context of a show?</p>",
-            source: "<em>Stress hormones in dance performance</em>; findings on basic psychological needs and cortisol in dance contexts."
-        },
-        s6_1: {
-            title: "6.1 Deep dive: Thyroid, performance and warning signs",
-            sub: "When metabolism doesn't keep up",
-            s1_title: "Effects of thyroid status on dance performance",
-            s1_list: [
-                "Gonçalves et al.'s review concludes that thyroid alterations (both excess and deficiency) compromise exercise tolerance and muscle function.",
-                "<strong>Hypothyroidism:</strong> reduces muscle oxidative capacity, slows muscle relaxation and decreases power. The dancer may feel 'lacking strength' without apparent cause.",
-                "<strong>Hyperthyroidism:</strong> accelerates basal metabolism, can cause weight and muscle mass loss, tachycardia and paradoxical fatigue (feeling of agitation with rapid exhaustion)."
-            ],
-            s2_title: "Difference between normal fatigue and thyroid fatigue",
-            s2_list: [
-                "<strong>Normal fatigue:</strong> improves with rest, nutrition and hydration; related to training load.",
-                "<strong>Thyroid fatigue:</strong> persists despite rest, accompanied by other signs (excessive cold/heat, weight changes, mood alterations, constipation or diarrhea)."
-            ],
-            ex_title: "Practical exercise: Simulated clinical case",
-            ex_content: "<p>A 22-year-old dancer reports: 'For a month it's been very hard to finish rehearsals. I used to last 3 hours and now at 2 I'm exhausted. I'm cold in class when others are fine. I've gained 2 kg without changing my diet. I sleep 8 hours but wake up tired.'</p><ol><li>What signs suggest a possible thyroid dysfunction?</li><li>What other causes should be ruled out before concluding it's thyroid?</li><li>What recommendation would you give this dancer as a teacher?</li><li>What tests would you request from the doctor and why?</li></ol>",
-            source: "<em>Effect of thyroid hormones on cardiovascular and muscle systems and on exercise tolerance: a brief review</em>."
-        },
-        s7_1: {
-            title: "7.1 Deep dive: Functional hypothalamic amenorrhea in dance",
-            sub: "When the body 'turns off' reproductive function due to lack of energy",
-            s1_title: "Pathophysiological mechanism",
-            s1_list: [
-                "<strong>Functional hypothalamic amenorrhea</strong> is common in aesthetic sports such as ballet and dance.",
-                "It is produced by suppression of the GnRH pulse generator in the hypothalamus, generally due to <strong>low energy availability</strong> (insufficient intake for expenditure) and/or elevated stress.",
-                "The consequence is hypoestrogenism that affects bone health: lower bone mineral density and increased risk of stress fractures.",
-                "Studies in elite ballet dancers confirm a high prevalence of late menarche and menstrual irregularities."
-            ],
-            s2_title: "Why it should not be normalized",
-            s2_list: [
-                "Absence of menstruation is not a 'normal effect of training'. It is a sign that the reproductive axis is compromised.",
-                "Prolonged hypoestrogenism has effects on bone that may not be fully reversible.",
-                "The main intervention is to <strong>increase energy availability</strong> (more intake, less excessive expenditure) and reduce stress, not necessarily abandoning dance."
-            ],
-            ex_title: "Practical exercise: Myth or reality",
-            ex_content: "<p>Classify the following statements as 'myth' or 'reality' and justify with evidence:</p><ol><li>'If I don't get my period it's because I train a lot, it's normal for dancers.'</li><li>'Amenorrhea only affects fertility, not bones.'</li><li>'Eating more and resting can restore the cycle without stopping dancing.'</li><li>'If I have repeated stress fractures, it may be related to lack of estrogens.'</li></ol><p style='margin-top:8px;'>Then, write a 3-line recommendation for a classmate who celebrates not getting her period 'because she's lighter for dancing'.</p>",
-            source: "<em>Menses Requires Energy: A Review</em>; <em>Special problems of the female athlete</em>; review of risk factors in elite ballet dancers."
-        },
-        s8_1: {
-            title: "8.1 Deep dive: Energy availability and endocrine signals",
-            sub: "What happens when intake doesn't cover expenditure",
-            s1_title: "The concept of 'low energy availability' (LEA)",
-            s1_list: [
-                "LEA occurs when energy intake minus energy expended in exercise falls below what is needed for basic physiological functions.",
-                "The body responds by <strong>prioritizing vital functions</strong> and 'turning off' those it considers non-essential at that moment: reproduction (amenorrhea), growth, bone synthesis.",
-                "Thyroid hormones may decrease (low T3) as an energy-saving mechanism, which further reduces metabolism and perpetuates the cycle."
-            ],
-            s2_title: "Aesthetic pressure and endocrine risk",
-            s2_list: [
-                "Pressure for a thin body ideal in dance can lead to chronic caloric restriction.",
-                "Systematic reviews indicate an association between eating disorders, menstrual alterations and low bone mineral density in dancers.",
-                "The consequence is not only aesthetic: it is a hormonal imbalance with impact on bone health, recovery and long-term performance."
-            ],
-            img: "Cycle: caloric restriction → low T3 and estrogens → lower performance → more restriction",
-            ex_title: "Practical exercise: Analyzing a risk cycle",
-            ex_content: "<p>Read the following case: 'A dancer wants to be thinner for a lead role. She reduces her meals to one salad a day and increases rehearsals to 5 hours. At 6 weeks, she is thinner but gets injured (stress fracture in her foot). The doctor tells her she has low bone density.'</p><ol><li>Identify at least 3 hormonal signals that are probably altered.</li><li>Explain the relationship between caloric restriction and the stress fracture.</li><li>Propose a realistic intervention plan that does not involve abandoning dance.</li></ol>",
-            source: "Review on eating disorders and bone density in dancers; <em>Menses Requires Energy</em>."
-        },
-        s9_1: {
-            title: "9.1 Deep dive: Melatonin, sleep and hormonal recovery",
-            sub: "The dancer's most underestimated intervention",
-            s1_title: "Evidence on melatonin and sleep",
-            s1_list: [
-                "Exogenous melatonin has been shown to reduce <strong>sleep latency</strong> (time to fall asleep) and increase total sleep time in meta-analyses.",
-                "Endogenous melatonin is secreted in darkness and suppressed by light, especially blue light from screens.",
-                "Its main function is not to 'induce' sleep directly, but to <strong>synchronize the circadian rhythm</strong> and signal the body that it is time to sleep."
-            ],
-            s2_title: "Growth hormone and deep sleep",
-            s2_list: [
-                "GH is released in pulses, mainly during slow-wave sleep (stages 3 and 4).",
-                "It participates in tissue repair, muscle protein synthesis and fat mobilization.",
-                "Fragmented or insufficient sleep reduces GH release and compromises recovery after intense rehearsals."
-            ],
-            ex_title: "Practical exercise: Sleep audit",
-            ex_content: "<p>For 5 days, record:</p><ol><li>Bedtime and wake-up time.</li><li>Screen use in the hour before sleep (yes/no and type).</li><li>Number of nighttime awakenings.</li><li>Feeling of rest upon waking (1-5).</li></ol><p style='margin-top:8px;'>At the end, calculate the average hours of sleep and correlate it with energy at the next day's rehearsal. Propose <strong>one concrete modification</strong> in the nighttime routine and commit to applying it during the following week.</p>",
-            source: "Meta-analysis on melatonin and sleep quality; <em>Melatonin has been shown to synchronize the circadian rhythms and improve the onset, duration and quality of sleep</em>."
-        },
-        s10_1: {
-            title: "10.1 Deep dive: Integration and medical referral signs",
-            sub: "When the teacher should act and when to refer",
-            s1_title: "Limits of the teaching role",
-            s1_list: [
-                "The dance teacher does not diagnose or treat hormonal disorders. Their role is to <strong>observe, record and refer</strong> when necessary.",
-                "Signs that justify a conversation and possible medical referral:",
-                "<ul style='margin-top:4px;'><li>Persistent fatigue that does not improve with rest for more than 2-3 weeks.</li><li>Unintentional weight loss or gain in a short time.</li><li>Absence of menstruation for 3 months or more (in non-pregnant dancers).</li><li>Repeated stress fractures or injuries that do not heal.</li><li>Marked mood changes, excessive cold/heat, appetite alterations.</li></ul>"
-            ],
-            s2_title: "Interdisciplinary work",
-            s2_list: [
-                "The ideal team includes sports physician, nutritionist, physiotherapist and sports psychologist.",
-                "Communication between professionals and the dance teacher allows adapting the workload while investigating the cause of symptoms.",
-                "The goal is not to remove the dancer from dance, but to <strong>keep them dancing sustainably</strong>."
-            ],
-            ex_title: "Practical exercise: Observation and referral protocol",
-            ex_content: "<p>In groups, design a <strong>simple 1-page protocol</strong> that a dance teacher could use to record warning signs in their students. It must include:</p><ol><li>3-4 observable indicators in class (e.g., injury frequency, visible weight changes, absences due to fatigue).</li><li>An action traffic light: green (normal), yellow (observe and talk), red (refer).</li><li>What to say and what NOT to say to the student in the conversation (e.g., avoid diagnoses, avoid comments about the body).</li><li>Who to refer to depending on the type of signal.</li></ol><p style='margin-top:8px;'>Present the protocol to the rest of the class and defend the decisions made.</p>",
-            source: "Synthesis of dancer health reviews cited in the previous slides."
-        }
-    }
+    "howto-titol":"ℹ️ Funcionamiento resumido — cómo utilizar esta actividad",
+    "howto-pas1-titol":"1. Idioma","howto-pas1-text":"Cambia entre <b>catalán</b>, <b>castellano</b> e <b>inglés</b>.",
+    "howto-pas2-titol":"2. Tipo de ejercicio","howto-pas2-text":"5 tipos: <b>rellenar huecos</b>, <b>elección múltiple</b>, <b>relacionar</b>, <b>ordenar</b> y de <b>razonamiento</b>.",
+    "howto-pas3-titol":"3. Comprobar","howto-pas3-text":"El botón <b>Comprueba</b> corrige. En razonamiento se validan <b>palabras clave</b>.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Verde = correcto, rojo = incorrecto con la respuesta correcta o modelo.",
+    "howto-pas5-titol":"5. Repaso de errores","howto-pas5-text":"El botón <b>🔁 Repaso</b> esconde los ejercicios correctos.",
+    "howto-pas6-titol":"6. Guardar / Recuperar","howto-pas6-text":"<b>💾 Guardar</b> guarda en el navegador. <b>📂 Recuperar</b> restaura. <b>🗑️ Borrar</b> elimina.",
+    "howto-pas7-titol":"7. Imprimir / Exportar / Importar","howto-pas7-text":"<b>🖨 Imprimir</b> genera hoja. <b>📤 Exportar</b> descarga JSON. <b>📥 Importar</b> carga un JSON exportado.",
+    "howto-enviar-titol":"📤 Cómo enviar el trabajo a la profesora",
+    "howto-enviar-intro":"Cuando hayas terminado la actividad, haz estos <b>3 pasos</b>:",
+    "howto-enviar-pas1":"<b>Guarda la sesión.</b> Pulsa <b>💾 Guardar sesión</b> y escribe tu <b>nombre y apellidos</b>. Así el PDF y el JSON saldrán con tu nombre.",
+    "howto-enviar-pas2":"<b>Cuelga el PDF en la carpeta compartida.</b> Pulsa <b>🖨 Imprimir</b>, elige <b>\"Guardar como PDF\"</b>, guárdalo como <code>apellido_nombre_t6.pdf</code> y súbelo a la carpeta de la intranet.",
+    "howto-enviar-pas3":"<b>Envía el JSON por correo.</b> Pulsa <b>📤 Exportar JSON</b>, guárdalo como <code>apellido_nombre_t6.json</code> y envíalo adjunto a la profesora.",
+    "howto-enviar-avis":"<b>⚠️ Importante:</b> trabaja siempre desde el <b>mismo navegador y el mismo ordenador</b>. Si cambias de equipo, exporta el JSON antes de irte e impórtalo en el otro con <b>📥 Importar JSON</b>.",
+    "howto-legend":"<b>Consejo:</b> usa <b>Repaso de errores</b>. Los datos se guardan en <code>localStorage</code>."
+  },
+  en: {
+    check:"Check", correct:"✅ Correct!", incorrect:"❌ Incorrect. Correct answer: ",
+    select:"— Select —", ex:"Exercise",
+    saved:"Session saved successfully.", loaded:"Session restored.", noSession:"No saved session found.",
+    reset:"Session deleted.", reviewOn:"Review mode on: only failed exercises are shown.",
+    reviewOff:"Review mode off: all exercises are shown.", reviewEmpty:"No failed exercises to review yet.",
+    restorePrompt:"A saved session was found. Do you want to restore it?", yes:"Yes, restore", no:"No, start fresh",
+    variantsOk:(c)=>`✔ Correct. The correct spelling is «${c}».`,
+    types:{fill:"Fill in the blank",mc:"Multiple choice",match:"Match",order:"Order",short:"Short answer",essay:"Reasoning"},
+    demanarNom:"Write your name and surname:",
+    missatgeLliurament:"The PDF file of Hormonal System and Dance must be sent to the teacher by email. A copy must also be uploaded to the intranet. You must also copy the JSON file.",
+    imprimirTitol:"Results sheet · Hormonal System and Dance", imprimirAlumne:"Student:", imprimirData:"Date:",
+    imprimirResum:"Summary", imprimirTotal:"Total questions", imprimirFetes:"Questions answered", imprimirEncerts:"Correct", imprimirPct:"Percentage",
+    imprimirDetall:"Question detail", imprimirNum:"No.", imprimirPregunta:"Question", imprimirResposta:"Answer", imprimirCorrecta:"Correct",
+    imprimirEncert:"Correct?", imprimirSi:"Yes", imprimirNo:"No", imprimirPendent:"Pending",
+    popupBlocked:"The browser has blocked the print window.",
+    toolbar:{
+      save:"💾 Save session", load:"📂 Restore session", reset:"🗑️ Delete session",
+      review:"🔁 Review errors", print:"🖨 Print", export:"📤 Export JSON", import:"📥 Import JSON",
+      reviewExit:"🔁 Exit review"
+    },
+    "howto-titol":"ℹ️ Summary of how it works",
+    "howto-pas1-titol":"1. Language","howto-pas1-text":"Switch between <b>Catalan</b>, <b>Spanish</b> and <b>English</b>.",
+    "howto-pas2-titol":"2. Exercise type","howto-pas2-text":"5 types: <b>fill in the blanks</b>, <b>multiple choice</b>, <b>match</b>, <b>order</b> and <b>reasoning</b>.",
+    "howto-pas3-titol":"3. Check","howto-pas3-text":"The <b>Check</b> button corrects. In reasoning, <b>keywords</b> are validated.",
+    "howto-pas4-titol":"4. Feedback","howto-pas4-text":"Green = correct, red = incorrect with correct or model answer.",
+    "howto-pas5-titol":"5. Review errors","howto-pas5-text":"The <b>🔁 Review</b> button hides correct exercises.",
+    "howto-pas6-titol":"6. Save / Restore","howto-pas6-text":"<b>💾 Save</b> stores in the browser. <b>📂 Restore</b> brings it back. <b>🗑️ Delete</b> removes it.",
+    "howto-pas7-titol":"7. Print / Export / Import","howto-pas7-text":"<b>🖨 Print</b> generates a results sheet. <b>📤 Export</b> downloads JSON. <b>📥 Import</b> loads an exported JSON.",
+    "howto-enviar-titol":"📤 How to send your work to the teacher",
+    "howto-enviar-intro":"Once you have finished the activity, follow these <b>3 steps</b>:",
+    "howto-enviar-pas1":"<b>Save the session.</b> Click <b>💾 Save session</b> and write your <b>name and surname</b>. This way the PDF and the JSON will show your name.",
+    "howto-enviar-pas2":"<b>Upload the PDF to the shared folder.</b> Click <b>🖨 Print</b>, choose <b>\"Save as PDF\"</b>, save it as <code>surname_name_t6.pdf</code> and upload it to the intranet folder.",
+    "howto-enviar-pas3":"<b>Send the JSON by email.</b> Click <b>📤 Export JSON</b>, save it as <code>surname_name_t6.json</code> and send it attached to the teacher.",
+    "howto-enviar-avis":"<b>⚠️ Important:</b> always work from the <b>same browser and the same computer</b>. If you change device, export the JSON before leaving and import it on the other device with <b>📥 Import JSON</b>.",
+    "howto-legend":"<b>Tip:</b> use <b>Review errors</b>. Data is stored in <code>localStorage</code>."
+  }
 };
 
-function setLang(lang) {
-    // Actualitzar botons
-    document.querySelectorAll('.lang-switch button').forEach(b => b.classList.remove('active'));
-    document.getElementById('btn-' + lang).classList.add('active');
+/* ===== EXERCICIS (20) — NOMÉS CONTINGUT DE LA PRESENTACIÓ ===== */
+const EX = [
+  {type:"mc",ca:{q:"Què és el sistema hormonal o endocrí?",o:["Un sistema de comunicació i regulació format per glàndules i teixits que produeixen hormones","Un conjunt de músculs que regulen el moviment","Una part del sistema nerviós perifèric","Un tipus de neurona especialitzada"],a:0},es:{q:"¿Qué es el sistema hormonal o endocrino?",o:["Un sistema de comunicación y regulación formado por glándulas y tejidos que producen hormonas","Un conjunto de músculos que regulan el movimiento","Una parte del sistema nervioso periférico","Un tipo de neurona especializada"],a:0},en:{q:"What is the hormonal or endocrine system?",o:["A communication and regulation system made up of glands and tissues that produce hormones","A set of muscles that regulate movement","A part of the peripheral nervous system","A type of specialized neuron"],a:0}},
 
-    const t = translations[lang];
+  {type:"fill",ca:{q:"Una hormona és un ________ químic que viatja per la sang fins a cèl·lules amb receptor específic.",a:"missatger",variants:["missatger","mensajero","messenger"]},es:{q:"Una hormona es un ________ químico que viaja por la sangre hasta células con receptor específico.",a:"mensajero",variants:["mensajero","missatger","messenger"]},en:{q:"A hormone is a chemical ________ that travels through the blood to cells with a specific receptor.",a:"messenger",variants:["messenger","mensajero","missatger"]}},
 
-    // Actualitzar elements generals
-    document.querySelectorAll('.l-badge').forEach(el => el.textContent = t.badge);
-    document.querySelectorAll('.l-source-title').forEach(el => el.textContent = t.source);
+  {type:"mc",ca:{q:"Què caracteritza una glàndula endocrina?",o:["Utilitza conductes per transportar les secrecions","Vessa hormones al torrent sanguini","No produeix hormones","Només actua sobre el sistema nerviós"],a:1},es:{q:"¿Qué caracteriza a una glándula endocrina?",o:["Utiliza conductos para transportar las secreciones","Vierte hormonas al torrente sanguíneo","No produce hormonas","Solo actúa sobre el sistema nervioso"],a:1},en:{q:"What characterizes an endocrine gland?",o:["It uses ducts to transport secretions","It releases hormones into the bloodstream","It does not produce hormones","It only acts on the nervous system"],a:1}},
 
-    // Funció auxiliar per omplir una diapositiva
-    function fillSlide(id, data) {
-        document.querySelector(`.l-${id}-title`).textContent = data.title;
-        document.querySelector(`.l-${id}-sub`).textContent = data.sub;
-        document.querySelector(`.l-${id}-s1-title`).textContent = data.s1_title;
-        document.querySelector(`.l-${id}-s1-list`).innerHTML = data.s1_list.map(item => `<li>${item}</li>`).join('');
-        document.querySelector(`.l-${id}-s2-title`).textContent = data.s2_title;
-        document.querySelector(`.l-${id}-s2-list`).innerHTML = data.s2_list.map(item => `<li>${item}</li>`).join('');
-        
-        if (data.img) {
-            const imgEl = document.querySelector(`.l-${id}-img`);
-            if(imgEl) imgEl.textContent = data.img;
-        }
+  {type:"mc",ca:{q:"Què significa el mecanisme de “clau i tancadura” en l'acció hormonal?",o:["Que qualsevol cèl·lula respon a qualsevol hormona","Que només respon la cèl·lula diana amb el receptor exacte","Que les hormones entren a totes les cèl·lules","Que les hormones actuen sense receptor"],a:1},es:{q:"¿Qué significa el mecanismo de “llave y cerradura” en la acción hormonal?",o:["Que cualquier célula responde a cualquier hormona","Que solo responde la célula diana con el receptor exacto","Que las hormonas entran en todas las células","Que las hormonas actúan sin receptor"],a:1},en:{q:"What does the “lock and key” mechanism mean in hormonal action?",o:["That any cell responds to any hormone","That only the target cell with the exact receptor responds","That hormones enter all cells","That hormones act without a receptor"],a:1}},
 
-        document.querySelector(`.l-${id}-ex-title`).textContent = data.ex_title;
-        document.querySelector(`.l-${id}-ex-content`).innerHTML = data.ex_content;
-        document.querySelector(`.l-${id}-source`).innerHTML = data.source;
-    }
+  {type:"mc",ca:{q:"Quina és la principal glàndula endocrina que rep ordres de l'hipotàlem?",o:["Tiroides","Hipòfisi","Pàncrees","Glàndula pineal"],a:1},es:{q:"¿Cuál es la principal glándula endocrina que recibe órdenes del hipotálamo?",o:["Tiroides","Hipófisis","Páncreas","Glándula pineal"],a:1},en:{q:"Which is the main endocrine gland that receives orders from the hypothalamus?",o:["Thyroid","Pituitary","Pancreas","Pineal gland"],a:1}},
 
-    // Omplir totes les diapositives
-    fillSlide('1-1', t.s1_1);
-    fillSlide('2-1', t.s2_1);
-    fillSlide('2-2', t.s2_2);
-    fillSlide('3-1', t.s3_1);
-    fillSlide('4-1', t.s4_1);
-    fillSlide('5-1', t.s5_1);
-    fillSlide('6-1', t.s6_1);
-    fillSlide('7-1', t.s7_1);
-    fillSlide('8-1', t.s8_1);
-    fillSlide('9-1', t.s9_1);
-    fillSlide('10-1', t.s10_1);
+  {type:"match",shuffle:true,ca:{q:"Relaciona cada glàndula amb la seva ubicació o funció general:",pairs:[["Hipotàlem","Regula la hipòfisi i manté l'homeostasi"],["Hipòfisi","Glàndula mestra; controla altres glàndules"],["Tiroides","Regula el metabolisme"],["Glàndules suprarrenales","Resposta a l'estrès"]]},es:{q:"Relaciona cada glándula con su ubicación o función general:",pairs:[["Hipotálamo","Regula la hipófisis y mantiene la homeostasis"],["Hipófisis","Glándula maestra; controla otras glándulas"],["Tiroides","Regula el metabolismo"],["Glándulas suprarrenales","Respuesta al estrés"]]},en:{q:"Match each gland with its location or general function:",pairs:[["Hypothalamus","Regulates the pituitary and maintains homeostasis"],["Pituitary","Master gland; controls other glands"],["Thyroid","Regulates metabolism"],["Adrenal glands","Stress response"]]}},
+
+  {type:"mc",ca:{q:"Quina diferència de velocitat hi ha entre el sistema nerviós i l'endocrí?",o:["El nerviós és lent i l'endocrí és immediat","El nerviós és immediat (mil·lisegons) i l'endocrí és progressiu (minuts o hores)","Tots dos són igual de ràpids","L'endocrí és més ràpid que el nerviós"],a:1},es:{q:"¿Qué diferencia de velocidad hay entre el sistema nervioso y el endocrino?",o:["El nervioso es lento y el endocrino es inmediato","El nervioso es inmediato (milisegundos) y el endocrino es progresivo (minutos u horas)","Ambos son igual de rápidos","El endocrino es más rápido que el nervioso"],a:1},en:{q:"What speed difference is there between the nervous and endocrine systems?",o:["The nervous is slow and the endocrine is immediate","The nervous is immediate (milliseconds) and the endocrine is progressive (minutes or hours)","Both are equally fast","The endocrine is faster than the nervous"],a:1}},
+
+  {type:"fill",ca:{q:"El sistema nerviós utilitza impulsos elèctrics i ________, mentre que el sistema endocrí utilitza hormones transportades per la sang.",a:"neurotransmissors",variants:["neurotransmissors","neurotransmisores","neurotransmitters"]},es:{q:"El sistema nervioso utiliza impulsos eléctricos y ________, mientras que el sistema endocrino utiliza hormonas transportadas por la sangre.",a:"neurotransmisores",variants:["neurotransmisores","neurotransmissors","neurotransmitters"]},en:{q:"The nervous system uses electrical impulses and ________, while the endocrine system uses hormones transported by blood.",a:"neurotransmitters",variants:["neurotransmitters","neurotransmisores","neurotransmissors"]}},
+
+  {type:"mc",ca:{q:"En dansa, quin sistema explica millor l'energia estable durant tota la classe i el “subidón” post-assaig?",o:["El sistema nerviós somàtic","El sistema endocrí","El sistema nerviós parasimpàtic exclusivament","El sistema muscular"],a:1},es:{q:"En danza, ¿qué sistema explica mejor la energía estable durante toda la clase y el “subidón” post-ensayo?",o:["El sistema nervioso somático","El sistema endocrino","El sistema nervioso parasimpático exclusivamente","El sistema muscular"],a:1},en:{q:"In dance, which system best explains stable energy throughout the class and the post-rehearsal “rush”?",o:["The somatic nervous system","The endocrine system","The parasympathetic nervous system exclusively","The muscular system"],a:1}},
+
+  {type:"mc",ca:{q:"On es formen els ovòcits?",o:["Durant la vida fetal","Només després de la menopausa","A l'endometri","A la hipòfisi"],a:0},es:{q:"¿Dónde se forman los ovocitos?",o:["Durante la vida fetal","Solo después de la menopausia","En el endometrio","En la hipófisis"],a:0},en:{q:"Where are oocytes formed?",o:["During fetal life","Only after menopause","In the endometrium","In the pituitary"],a:0}},
+
+  {type:"fill",ca:{q:"La ________ ovàrica és la quantitat d'ovòcits que queden als ovaris i disminueix sobretot per atrèsia.",a:"reserva",variants:["reserva","reserve"]},es:{q:"La ________ ovárica es la cantidad de ovocitos que quedan en los ovarios y disminuye sobre todo por atresia.",a:"reserva",variants:["reserva","reserve"]},en:{q:"The ovarian ________ is the number of oocytes remaining in the ovaries and decreases mainly through atresia.",a:"reserve",variants:["reserve","reserva"]}},
+
+  {type:"match",shuffle:true,ca:{q:"Relaciona cada hormona amb la seva funció principal:",pairs:[["GnRH","Estimula la hipòfisi per alliberar FSH i LH"],["FSH","Favoreix el creixement dels folículs ovàrics"],["LH","El seu pic desencadena l'ovulació"],["Progesterona","Principal hormona del cos luti"]]},es:{q:"Relaciona cada hormona con su función principal:",pairs:[["GnRH","Estimula la hipófisis para liberar FSH y LH"],["FSH","Favorece el crecimiento de los folículos ováricos"],["LH","Su pico desencadena la ovulación"],["Progesterona","Principal hormona del cuerpo lúteo"]]},en:{q:"Match each hormone with its main function:",pairs:[["GnRH","Stimulates the pituitary to release FSH and LH"],["FSH","Promotes growth of ovarian follicles"],["LH","Its peak triggers ovulation"],["Progesterone","Main hormone of the corpus luteum"]]}},
+
+  {type:"order",shuffle:true,ca:{q:"Ordena l'eix hipotàlem–hipòfisi–ovari (1-4):",items:["L'hipotàlem allibera GnRH en pulsos","La hipòfisi respon amb FSH i LH","L'ovari produeix estradiol i progesterona","Aquestes hormones actuen sobre l'endometri i regulen l'eix"],a:[1,2,3,4]},es:{q:"Ordena el eje hipotálamo–hipófisis–ovario (1-4):",items:["El hipotálamo libera GnRH en pulsos","La hipófisis responde con FSH y LH","El ovario produce estradiol y progesterona","Estas hormonas actúan sobre el endometrio y regulan el eje"],a:[1,2,3,4]},en:{q:"Order the hypothalamus–pituitary–ovary axis (1-4):",items:["The hypothalamus releases GnRH in pulses","The pituitary responds with FSH and LH","The ovary produces estradiol and progesterone","These hormones act on the endometrium and regulate the axis"],a:[1,2,3,4]}},
+
+  {type:"mc",ca:{q:"Quin esdeveniment desencadena el pic de LH?",o:["La caiguda de l'estradiol","L'augment sostingut i alt d'estradiol mitjançant feedback positiu","La disminució de la FSH","La menstruació"],a:1},es:{q:"¿Qué acontecimiento desencadena el pico de LH?",o:["La caída del estradiol","El aumento sostenido y alto de estradiol mediante feedback positivo","La disminución de la FSH","La menstruación"],a:1},en:{q:"What event triggers the LH peak?",o:["The fall in estradiol","The sustained high increase in estradiol through positive feedback","The decrease in FSH","Menstruation"],a:1}},
+
+  {type:"mc",ca:{q:"Què passa en el fol·licle després de l'ovulació?",o:["Es transforma en cos luti i produeix progesterona","Es converteix en endometri","Desapareix immediatament sense deixar rastre","Es transforma en hipòfisi"],a:0},es:{q:"¿Qué ocurre en el folículo después de la ovulación?",o:["Se transforma en cuerpo lúteo y produce progesterona","Se convierte en endometrio","Desaparece inmediatamente sin dejar rastro","Se transforma en hipófisis"],a:0},en:{q:"What happens to the follicle after ovulation?",o:["It becomes the corpus luteum and produces progesterone","It becomes the endometrium","It disappears immediately without a trace","It becomes the pituitary"],a:0}},
+
+  {type:"fill",ca:{q:"El primer dia de sagnat es considera el dia ________ del cicle menstrual.",a:"1",variants:["1","u","one"]},es:{q:"El primer día de sangrado se considera el día ________ del ciclo menstrual.",a:"1",variants:["1","uno","one"]},en:{q:"The first day of bleeding is considered day ________ of the menstrual cycle.",a:"1",variants:["1","one","uno"]}},
+
+  {type:"mc",ca:{q:"Quina fase del cicle ovàric correspon al creixement dels folículs i a la regeneració de l'endometri?",o:["Fase lútia","Fase fol·licular","Ovulació","Menopausa"],a:1},es:{q:"¿Qué fase del ciclo ovárico corresponde al crecimiento de los folículos y a la regeneración del endometrio?",o:["Fase lútea","Fase folicular","Ovulación","Menopausia"],a:1},en:{q:"Which ovarian cycle phase corresponds to follicle growth and endometrial regeneration?",o:["Luteal phase","Follicular phase","Ovulation","Menopause"],a:1}},
+
+  {type:"mc",ca:{q:"Què produeix principalment el cos luti durant la fase lútia?",o:["FSH","LH","Progesterona","GnRH"],a:2},es:{q:"¿Qué produce principalmente el cuerpo lúteo durante la fase lútea?",o:["FSH","LH","Progesterona","GnRH"],a:2},en:{q:"What does the corpus luteum mainly produce during the luteal phase?",o:["FSH","LH","Progesterone","GnRH"],a:2}},
+
+  {type:"essay",ca:{q:"Explica com el sistema endocrí regula el cicle ovàric i quines hormones hi intervenen. Relaciona-ho amb la dansa.",keywords:[["hormones","hormonas","hormones"],["cicle","ciclo","cycle"],["ovari","ovario","ovary"],["dansa","danza","dance"]],model:"El sistema endocrí regula el cicle ovàric mitjançant l'eix hipotàlem–hipòfisi–ovari. L'hipotàlem allibera GnRH en pulsos; la hipòfisi respon amb FSH i LH. La FSH afavoreix el creixement dels fol·licles i l'estradiol; el pic de LH desencadena l'ovulació. Després, el fol·licle es transforma en cos luti i produeix progesterona. Aquestes hormones actuen sobre l'endometri i fan retroalimentació sobre l'eix. En dansa, conèixer aquestes fluctuacions pot ajudar a entendre canvis d'energia o de sensacions corporals, tot i que l'experiència és individual."},es:{q:"Explica cómo el sistema endocrino regula el ciclo ovárico y qué hormonas intervienen. Relaciónalo con la danza.",keywords:[["hormonas","hormones","hormones"],["ciclo","cicle","cycle"],["ovario","ovari","ovary"],["danza","dansa","dance"]],model:"El sistema endocrino regula el ciclo ovárico mediante el eje hipotálamo–hipófisis–ovario. El hipotálamo libera GnRH en pulsos; la hipófisis responde con FSH y LH. La FSH favorece el crecimiento de los folículos y el estradiol; el pico de LH desencadena la ovulación. Después, el folículo se transforma en cuerpo lúteo y produce progesterona. Estas hormonas actúan sobre el endometrio y hacen retroalimentación sobre el eje. En danza, conocer estas fluctuaciones puede ayudar a entender cambios de energía o de sensaciones corporales, aunque la experiencia es individual."},en:{q:"Explain how the endocrine system regulates the ovarian cycle and which hormones are involved. Relate it to dance.",keywords:[["hormones","hormonas","hormones"],["cycle","cicle","ciclo"],["ovary","ovari","ovario"],["dance","dansa","danza"]],model:"The endocrine system regulates the ovarian cycle through the hypothalamus–pituitary–ovary axis. The hypothalamus releases GnRH in pulses; the pituitary responds with FSH and LH. FSH promotes follicle growth and estradiol; the LH peak triggers ovulation. Afterwards, the follicle becomes the corpus luteum and produces progesterone. These hormones act on the endometrium and feed back on the axis. In dance, knowing these fluctuations can help understand changes in energy or bodily sensations, although the experience is individual."}}
+];
+
+/* ===== ESTAT ===== */
+let currentLang = "ca";
+let results = {};
+let reviewMode = false;
+let estat = { nomAlumne:"" };
+const STORAGE_KEY = "sistemahormonal_dansa_t6_v2";
+
+/* ===== RENDER ===== */
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("active"));
+  const btn = document.querySelector(`.lang-switch button[onclick="setLang('${lang}')"]`);
+  if(btn) btn.classList.add("active");
+  renderToolbar();
+  render(); applyReviewFilter(); renderHowto();
 }
 
-// Inicialitzar en Català en carregar
-window.onload = () => setLang('ca');
-</script>
+function renderToolbar(){
+  const t = T[currentLang].toolbar;
+  document.getElementById("btn-save").textContent = t.save;
+  document.getElementById("btn-load").textContent = t.load;
+  document.getElementById("btn-reset").textContent = t.reset;
+  document.getElementById("btn-print").textContent = t.print;
+  document.getElementById("btn-export").textContent = t.export;
+  document.getElementById("btn-import").textContent = t.import;
+  document.getElementById("reviewBtn").textContent = reviewMode ? t.reviewExit : t.review;
+}
 
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function barrejarOpcions(ex){
+  if(!ex.shuffle) return {opcions:ex[currentLang].o, correcteIndex:ex[currentLang].a};
+  const opcions = ex[currentLang].o;
+  const parells = opcions.map((t,i)=>({t,orig:i}));
+  const barrejats = shuffleArray(parells);
+  return {opcions:barrejats.map(x=>x.t), correcteIndex:barrejats.findIndex(x=>x.orig===ex[currentLang].a)};
+}
+
+function renderHowto(){
+  const t = T[currentLang];
+  const titol = document.getElementById("howto-titol");
+  const body = document.getElementById("howto-body");
+  const legend = document.getElementById("howto-legend");
+  if(!titol||!body||!legend) return;
+  titol.textContent = t["howto-titol"];
+
+  let html = "";
+  for(let i=1;i<=7;i++){
+    html += `<div class="step"><h4>${t["howto-pas"+i+"-titol"]}</h4><p>${t["howto-pas"+i+"-text"]}</p></div>`;
+  }
+  html += `
+    <div class="step" style="grid-column:1/-1;background:#e8f5e9;border-color:#a5d6a7;">
+      <h4 style="color:#2e7d32;">${t["howto-enviar-titol"]}</h4>
+      <p>${t["howto-enviar-intro"]}</p>
+      <ol style="margin:8px 0 0 18px;padding:0;font-size:.88rem;color:#1f2933;">
+        <li>${t["howto-enviar-pas1"]}</li>
+        <li>${t["howto-enviar-pas2"]}</li>
+        <li>${t["howto-enviar-pas3"]}</li>
+      </ol>
+      <p style="margin-top:10px;">${t["howto-enviar-avis"]}</p>
+    </div>`;
+  body.innerHTML = html;
+  legend.innerHTML = t["howto-legend"];
+}
+
+function render(){
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = "";
+  EX.forEach((ex,i)=>{
+    const d = ex[currentLang];
+    const div = document.createElement("div");
+    div.className = "exercise";
+    div.id = "ex"+i;
+    let html = `<h3>${T[currentLang].ex} ${i+1} <span class="badge">${T[currentLang].types[ex.type]}</span></h3>`;
+    html += `<p class="q">${d.q}</p>`;
+    if(ex.type==="mc"){
+      const {opcions, correcteIndex} = barrejarOpcions(ex);
+      ex._correcteIndexActual = correcteIndex;
+      html += `<div class="options">`;
+      opcions.forEach((opt,j)=>{ html += `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`; });
+      html += `</div>`;
+    } else if(ex.type==="fill"||ex.type==="short"){
+      html += `<input type="text" id="in${i}" placeholder="${T[currentLang].select.replace('— ','').replace(' —','')}...">`;
+    } else if(ex.type==="essay"){
+      html += `<textarea id="in${i}" placeholder="${T[currentLang].select.replace('— ','').replace(' —','')}..."></textarea>`;
+    } else if(ex.type==="match"){
+      const parells = d.pairs;
+      let ordreOpcions = parells.map((_,k)=>k);
+      if(ex.shuffle) ordreOpcions = shuffleArray(ordreOpcions);
+      ex._ordreOpcions = ordreOpcions;
+      parells.forEach((p,j)=>{
+        html += `<div class="match-row"><span>${p[0]}</span><select id="m${i}_${j}"><option value="">${T[currentLang].select}</option>${ordreOpcions.map((origIdx)=>`<option value="${origIdx}">${parells[origIdx][1]}</option>`).join("")}</select></div>`;
+      });
+    } else if(ex.type==="order"){
+      let items = d.items.slice();
+      let ordreItems;
+      if(ex.shuffle){
+        const idxs = items.map((_,k)=>k);
+        const barrejats = shuffleArray(idxs);
+        items = barrejats.map(k=>d.items[k]);
+        ordreItems = barrejats.map(orig=>orig+1);
+      } else { ordreItems = items.map((_,k)=>k+1); }
+      ex._ordreCorrecte = ordreItems;
+      html += `<ul class="order-list">`;
+      items.forEach((it,j)=>{ html += `<li><input type="number" min="1" max="${items.length}" id="o${i}_${j}"> ${it}</li>`; });
+      html += `</ul>`;
+    }
+    html += `<button class="btn-check" onclick="check(${i})">${T[currentLang].check}</button>`;
+    html += `<div class="feedback" id="fb${i}"></div>`;
+    div.innerHTML = html;
+    quiz.appendChild(div);
+  });
+  updateStatus();
+}
+
+/* ===== CORRECCIÓ ===== */
+function normalize(s){
+  return s.toString().toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:!?·\-_.]/g,"").replace(/\s+/g,"");
+}
+
+function check(i, silent){
+  const ex = EX[i], d = ex[currentLang];
+  const fb = document.getElementById("fb"+i);
+  const card = document.getElementById("ex"+i);
+  let ok = false, correctText = "";
+
+  if(ex.type==="mc"){
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const correcteIndex = ex._correcteIndexActual !== undefined ? ex._correcteIndexActual : d.a;
+    if(sel && parseInt(sel.value)===correcteIndex) ok = true;
+    correctText = d.o[correcteIndex];
+  } else if(ex.type==="fill"||ex.type==="short"){
+    const val = document.getElementById("in"+i).value;
+    const variants = d.variants && d.variants.length ? d.variants : [d.a];
+    if(variants.some(v=>normalize(v)===normalize(val))) ok = true;
+    correctText = d.a;
+    if(ok && normalize(val)!==normalize(d.a) && d.variants && d.variants.length){
+      fb.className = "feedback ok";
+      fb.innerHTML = T[currentLang].variantsOk(d.a);
+      results[i] = true;
+      card.classList.remove("corrected","failed"); card.classList.add("corrected");
+      if(!silent){ updateStatus(); if(reviewMode) applyReviewFilter(); }
+      return;
+    }
+  } else if(ex.type==="essay"){
+    const val = document.getElementById("in"+i).value.toLowerCase();
+    const keywords = d.keywords.flat();
+    const trobades = keywords.filter(k=>val.includes(k.toLowerCase()));
+    const minParaules = 15;
+    const paraules = val.split(/\s+/).filter(w=>w.length>0).length;
+    if(trobades.length >= 2 && paraules >= minParaules) ok = true;
+    correctText = d.model;
+  } else if(ex.type==="match"){
+    ok = true;
+    d.pairs.forEach((p,j)=>{ const sel = document.getElementById("m"+i+"_"+j).value; if(parseInt(sel)!==j) ok=false; });
+    correctText = d.pairs.map((p,j)=>`${p[0]} → ${p[1]}`).join("; ");
+  } else if(ex.type==="order"){
+    ok = true;
+    const ordreCorrecte = ex._ordreCorrecte || d.a;
+    ordreCorrecte.forEach((val,j)=>{ const inp = document.getElementById("o"+i+"_"+j).value; if(parseInt(inp)!==val) ok=false; });
+    correctText = d.items.map((it,j)=>`${d.a[j]}. ${it}`).join(" | ");
+  }
+
+  fb.className = "feedback " + (ok?"ok":"err");
+  fb.textContent = ok ? T[currentLang].correct : T[currentLang].incorrect + correctText;
+  results[i] = ok;
+  card.classList.remove("corrected","failed"); card.classList.add(ok?"corrected":"failed");
+  if(!silent){ updateStatus(); if(reviewMode) applyReviewFilter(); }
+}
+
+/* ===== REPÀS ===== */
+function toggleReview(){
+  if(!reviewMode){
+    const failed = Object.keys(results).filter(k=>results[k]===false);
+    if(failed.length===0){
+      showBanner(T[currentLang].reviewEmpty);
+      return;
+    }
+    reviewMode = true;
+    document.body.classList.add("review-mode");
+    document.getElementById("reviewBtn").textContent = T[currentLang].toolbar.reviewExit;
+    showBanner(T[currentLang].reviewOn);
+  } else {
+    reviewMode = false;
+    document.body.classList.remove("review-mode");
+    document.getElementById("reviewBtn").textContent = T[currentLang].toolbar.review;
+    showBanner(T[currentLang].reviewOff);
+  }
+  applyReviewFilter();
+  updateStatus();
+}
+
+function applyReviewFilter(){
+  document.querySelectorAll(".exercise").forEach(card=>{
+    card.classList.remove("failed","corrected");
+    const idx = parseInt(card.id.replace("ex",""));
+    if(results[idx]===true) card.classList.add("corrected");
+    if(results[idx]===false) card.classList.add("failed");
+  });
+}
+
+/* ===== SESSIÓ ===== */
+function collectState(){
+  const state = { lang:currentLang, results:results, reviewMode:reviewMode, nomAlumne:estat.nomAlumne||"", answers:{}, timestamp:Date.now() };
+  EX.forEach((ex,i)=>{
+    const d = ex[currentLang];
+    if(ex.type==="mc"){ const sel = document.querySelector(`input[name="q${i}"]:checked`); state.answers[i] = sel ? parseInt(sel.value) : null; }
+    else if(ex.type==="fill"||ex.type==="short"||ex.type==="essay"){ state.answers[i] = document.getElementById("in"+i).value; }
+    else if(ex.type==="match"){ state.answers[i] = d.pairs.map((_,j)=>document.getElementById("m"+i+"_"+j).value); }
+    else if(ex.type==="order"){ state.answers[i] = d.items.map((_,j)=>document.getElementById("o"+i+"_"+j).value); }
+  });
+  return state;
+}
+
+function saveSession(){
+  if(!estat.nomAlumne){
+    const nom = prompt(T[currentLang].demanarNom);
+    if(!nom) return;
+    estat.nomAlumne = nom.trim();
+  }
+  const state = collectState();
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); showBanner(T[currentLang].saved); }
+  catch(e){ showBanner("⚠️ No s'ha pogut guardar: "+e.message); }
+}
+
+function loadSession(silent){
+  let raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw){
+    if(!silent) showBanner(T[currentLang].noSession);
+    return false;
+  }
+  try{
+    const state = JSON.parse(raw);
+    applyState(state);
+    if(!silent) showBanner(T[currentLang].loaded);
+    return true;
+  }catch(e){
+    if(!silent) showBanner("⚠️ Error en recuperar: "+e.message);
+    return false;
+  }
+}
+
+function applyState(state){
+  currentLang = state.lang || "ca";
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("active"));
+  const btn = document.querySelector(`.lang-switch button[onclick="setLang('${currentLang}')"]`);
+  if(btn) btn.classList.add("active");
+  results = state.results || {};
+  estat.nomAlumne = state.nomAlumne || "";
+  reviewMode = false;
+  document.body.classList.remove("review-mode");
+  renderToolbar();
+  render(); renderHowto();
+  EX.forEach((ex,i)=>{
+    const val = state.answers ? state.answers[i] : null;
+    if(val===undefined||val===null) return;
+    if(ex.type==="mc"){ const radio = document.querySelector(`input[name="q${i}"][value="${val}"]`); if(radio) radio.checked = true; }
+    else if(ex.type==="fill"||ex.type==="short"||ex.type==="essay"){ const inp = document.getElementById("in"+i); if(inp) inp.value = val; }
+    else if(ex.type==="match"){ val.forEach((v,j)=>{ const sel = document.getElementById("m"+i+"_"+j); if(sel) sel.value = v; }); }
+    else if(ex.type==="order"){ val.forEach((v,j)=>{ const inp = document.getElementById("o"+i+"_"+j); if(inp) inp.value = v; }); }
+  });
+  Object.keys(results).forEach(k=>{ const i = parseInt(k); if(!isNaN(i)) check(i, true); });
+  applyReviewFilter(); updateStatus();
+}
+
+function resetSession(){
+  localStorage.removeItem(STORAGE_KEY);
+  results = {}; estat.nomAlumne = ""; reviewMode = false;
+  document.body.classList.remove("review-mode");
+  renderToolbar();
+  render(); showBanner(T[currentLang].reset); updateStatus();
+}
+
+/* ===== UTILITATS ===== */
+function showBanner(msg, withPrompt){
+  const b = document.getElementById("banner");
+  b.innerHTML = msg;
+  if(withPrompt){
+    const yes = document.createElement("button"); yes.textContent = T[currentLang].yes;
+    yes.onclick = ()=>{ loadSession(); b.classList.remove("show"); };
+    const no = document.createElement("button"); no.className = "ghost"; no.textContent = T[currentLang].no;
+    no.onclick = ()=>{ resetSession(); b.classList.remove("show"); };
+    b.appendChild(yes); b.appendChild(no);
+  }
+  b.classList.add("show");
+  if(!withPrompt){ clearTimeout(b._t); b._t = setTimeout(()=>b.classList.remove("show"),3500); }
+}
+
+function mostrarMissatgeLliurament(){
+  const b = document.getElementById("banner");
+  b.innerHTML = T[currentLang].missatgeLliurament;
+  b.classList.add("show");
+  clearTimeout(b._t); b._t = setTimeout(()=>b.classList.remove("show"),20000);
+}
+
+function updateStatus(){
+  const total = EX.length;
+  const done = Object.keys(results).length;
+  const ok = Object.values(results).filter(v=>v===true).length;
+  const ko = Object.values(results).filter(v=>v===false).length;
+  const labels = { ca:`Respostes: ${done}/${total} · ✅ ${ok} · ❌ ${ko}`, es:`Respuestas: ${done}/${total} · ✅ ${ok} · ❌ ${ko}`, en:`Answers: ${done}/${total} · ✅ ${ok} · ❌ ${ko}` };
+  document.getElementById("status").textContent = labels[currentLang];
+}
+
+/* ===== IMPRIMIR ===== */
+function imprimir(){
+  const lang = currentLang, t = T[lang];
+  let encerts = 0, fetes = 0;
+  EX.forEach((p,i)=>{ const resp = results[i]; if(resp!==undefined){ fetes++; if(resp===true) encerts++; } });
+  const total = EX.length;
+  const pct = total ? Math.round((encerts/total)*100) : 0;
+  const filesDetall = EX.map((p,i)=>{
+    const d = p[lang], resp = results[i], ok = resp===true;
+    const est = (resp===undefined)?t.imprimirPendent:(ok?t.imprimirSi:t.imprimirNo);
+    const color = (resp===undefined)?"#999":(ok?"#2e7d32":"#c62828");
+    let respostaAlumne = "—";
+    if(p.type==="mc"){ const sel = document.querySelector(`input[name="q${i}"]:checked`); if(sel) respostaAlumne = d.o[parseInt(sel.value)] || "—"; }
+    else if(p.type==="fill"||p.type==="short"||p.type==="essay"){ const inp = document.getElementById("in"+i); respostaAlumne = inp ? inp.value : "—"; }
+    else if(p.type==="match"||p.type==="order"){ respostaAlumne = (resp===true)?"Correcte":(resp===false?"Incorrecte":"—"); }
+    let respostaCorrecta = "—";
+    if(p.type==="mc") respostaCorrecta = d.o[d.a];
+    else if(p.type==="fill"||p.type==="short") respostaCorrecta = d.a;
+    else if(p.type==="essay") respostaCorrecta = d.model;
+    else if(p.type==="match") respostaCorrecta = d.pairs.map(pp=>`${pp[0]} → ${pp[1]}`).join("; ");
+    else if(p.type==="order") respostaCorrecta = d.items.map((it,j)=>`${d.a[j]}. ${it}`).join(" | ");
+    return `<tr><td>${i+1}</td><td>${d.q.replace(/<[^>]+>/g,"").slice(0,120)}</td><td>${respostaAlumne}</td><td>${respostaCorrecta}</td><td style="color:${color};font-weight:700">${est}</td></tr>`;
+  }).join("");
+  const nomAlumne = estat.nomAlumne || "(sense nom)";
+  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><title>${t.imprimirTitol}</title>
+    <style>body{font-family:Georgia,serif;color:#1f2933;padding:1.5rem;font-size:11pt}
+    h1{color:#0f4c5c;font-size:16pt;margin:0 0 .2rem}
+    h2{color:#0f4c5c;font-size:13pt;margin:1rem 0 .3rem;border-bottom:2px solid #e36414;padding-bottom:.2rem}
+    .meta{display:flex;gap:2rem;margin:.6rem 0 1rem;font-size:10.5pt}
+    .meta span{display:inline-block;border-bottom:1px solid #999;min-width:180px}
+    table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:9.5pt}
+    th,td{border:1px solid #ccc;padding:.3rem .45rem;text-align:left;vertical-align:top}
+    th{background:#eef4f5;color:#0f4c5c}
+    .resum-grid{display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.5rem;font-size:10.5pt}
+    @media print{body{padding:0}}</style></head><body>
+    <h1>${t.imprimirTitol}</h1>
+    <div class="meta"><div>${t.imprimirAlumne} <span>${nomAlumne}</span></div><div>${t.imprimirData} <span>${new Date().toLocaleDateString()}</span></div></div>
+    <h2>${t.imprimirResum}</h2>
+    <div class="resum-grid"><div><strong>${t.imprimirTotal}:</strong> ${total}</div><div><strong>${t.imprimirFetes}:</strong> ${fetes}</div><div><strong>${t.imprimirEncerts}:</strong> ${encerts}</div><div><strong>${t.imprimirPct}:</strong> ${pct} %</div></div>
+    <h2>${t.imprimirDetall}</h2>
+    <table><thead><tr><th>${t.imprimirNum}</th><th>${t.imprimirPregunta}</th><th>${t.imprimirResposta}</th><th>${t.imprimirCorrecta}</th><th>${t.imprimirEncert}</th></tr></thead><tbody>${filesDetall}</tbody></table>
+    </body></html>`;
+  const win = window.open("", "_blank");
+  if(!win){ alert(t.popupBlocked); return; }
+  win.document.open(); win.document.write(html); win.document.close(); win.focus();
+  setTimeout(()=>{ try{ win.print(); }catch(e){} mostrarMissatgeLliurament(); }, 400);
+}
+
+/* ===== EXPORTAR ===== */
+function exportar(){
+  const state = collectState();
+  let encerts = 0, fetes = 0;
+  const detall = EX.map((p,i)=>{
+    const resp = state.results[i], ok = resp===true;
+    if(resp!==undefined){ fetes++; if(ok) encerts++; }
+    const d = p[currentLang];
+    let respostaText = "";
+    if(p.type==="mc"){ const sel = state.answers[i]; respostaText = (sel!==null&&sel!==undefined)?(d.o[sel]||""):""; }
+    else if(p.type==="fill"||p.type==="short"||p.type==="essay"){ respostaText = state.answers[i] || ""; }
+    else if(p.type==="match"||p.type==="order"){ respostaText = JSON.stringify(state.answers[i]||[]); }
+    let correctaText = "";
+    if(p.type==="mc") correctaText = d.o[d.a];
+    else if(p.type==="fill"||p.type==="short") correctaText = d.a;
+    else if(p.type==="essay") correctaText = d.model;
+    else if(p.type==="match") correctaText = d.pairs.map(pp=>`${pp[0]} → ${pp[1]}`).join("; ");
+    else if(p.type==="order") correctaText = d.items.map((it,j)=>`${d.a[j]}. ${it}`).join(" | ");
+    return { num:i+1, tipus:p.type, encert:resp===undefined?null:ok, resposta_alumne:respostaText, resposta_correcta:correctaText };
+  });
+  const data = {
+    activitat:"Sistema Hormonal i Dansa",
+    alumne: state.nomAlumne || "(sense nom)",
+    data_exportacio: new Date().toISOString(),
+    idioma_actual: currentLang,
+    total_preguntes: EX.length,
+    respostes_fetes: fetes,
+    encerts: encerts,
+    answers: state.answers,
+    detall
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  const avui = new Date().toISOString().slice(0,10);
+  const nomFitxer = (state.nomAlumne || "sense_nom").replace(/\s+/g,"_");
+  a.download = `${nomFitxer}_${avui}_t6.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  mostrarMissatgeLliurament();
+}
+
+/* ===== IMPORTAR ===== */
+function importar(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      const results = {};
+      if(Array.isArray(data.detall)){
+        data.detall.forEach(d=>{ if(d.encert!==null&&d.encert!==undefined) results[d.num-1] = d.encert; });
+      } else if(data.results){
+        Object.assign(results, data.results);
+      }
+      const state = {
+        lang: data.idioma_actual || data.lang || "ca",
+        results: results,
+        reviewMode: false,
+        nomAlumne: data.alumne || data.nomAlumne || "",
+        answers: data.answers || {},
+        timestamp: data.data_exportacio ? new Date(data.data_exportacio).getTime() : Date.now()
+      };
+      applyState(state);
+      showBanner(`✅ Sessió importada: ${state.nomAlumne||"sense nom"} · ${Object.keys(results).length} respostes.`);
+    } catch(err){ alert("❌ No s'ha pogut importar el JSON: "+err.message); }
+    finally { ev.target.value = ""; }
+  };
+  reader.readAsText(file);
+}
+
+/* ===== INICIALITZACIÓ ===== */
+function init(){
+  let raw = localStorage.getItem(STORAGE_KEY);
+  renderToolbar(); render(); renderHowto();
+  if(raw){
+    setTimeout(()=>{ showBanner(T[currentLang].restorePrompt, true); }, 400);
+  }
+}
+init();
+</script>
 </body>
 </html>
